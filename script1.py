@@ -2,14 +2,14 @@
 ## File:script1.py
 ## Database : Paris Olympic Games 2024
 ## Description: Script that shows the total of medals earned by a Country 
-## Date DDMMYYYY : 09/02/2025
+## Date DDMMYYYY : 10/02/2025
 ## Version : 1
 ############################################
 
 import pandas as pd
 
 # Load CSV file
-file_path = "Paris2024.csv" 
+file_path = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
 
 df = pd.read_csv(file_path, delimiter=';')
 
