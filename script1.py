@@ -8,10 +8,10 @@
 
 import pandas as pd
 
-# Load CSV file
-file_path = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
+# Load CSV file from url 
+url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
 
-df = pd.read_csv(file_path, delimiter=';')
+df = pd.read_csv(url, delimiter=';')
 
 #Menu 
 
