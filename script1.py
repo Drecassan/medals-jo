@@ -64,10 +64,12 @@ while True :
             user_discipline = "blah blah"
             while df[df['Discipline'] == user_discipline].empty :
                 #Ask the User to choose a Discipline 
+                print(df['Discipline'].unique())
                 user_discipline = input("Choose a discipline :" )
                 # filter discipline by the input of the user
                 discipline_data = df[df['Discipline'] == user_discipline]
                 if df[df['Discipline'] == user_discipline].empty :
+                    print(df['Discipline'].unique())
                     print(f"There's no Discipline named like this in this database")
 
             if country_data[country_data['Discipline'] == user_discipline].empty :
