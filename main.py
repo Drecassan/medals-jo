@@ -17,23 +17,11 @@ df = pd.read_csv(url, delimiter=';')
 #Menu 
 
 while True :
-    print("What would you like to do ?")
-    print("1. Number of medals by country")
-    print("2. Medals count podium")
-    print("3. Quit")
-    choice = print_menu(["Number of medals by country","Medals count podium","Quit"])
-    choice = input("Please select an option : ")
+    choice = print_menu(["Number of medals by country","Medals count podium"])
 
     if choice == "1": #Number of medals by country
-        print("1. total")
-        print("2. by discipline")
-        print("3. by medal type")
-        print("4. Quit")
-        choice1 = input("Please select an option : ")
-        while choice1 != "1" and choice1 !="2" and choice1 !="3" and choice1 !="4" :
-            choice1 = input("Please select an option : ")
-
-        if choice1 == "4":
+        choice1 = print_menu(["Total","By discipline","By medal type"])
+        if choice1 == "#":
             break
 
         #select a country
@@ -52,14 +40,9 @@ while True :
             print(f"Total medals for {user_country}: {total_medals}")
          
         elif choice1 == "2" : #medals by discipline
-            print("1. total")
-            print("2. by medal type")
-            print("3. Quit")
-            choice2 = input("Please select an option : ")
-            while choice2 != "1" and choice2 != "2" and choice2 != "3" :
-                choice2 = input("Please select an option : ")
+            choice2 = print_menu(["Total","By medal type"])
             
-            if choice2 == "3" :
+            if choice2 == "#" :
                 break    
 
             #select a discipline
@@ -103,15 +86,9 @@ while True :
  
  
     elif choice == "2":
-        print("1. by Gold medal")
-        print("2. by total")
-        print("3. Quit")
-        choice1 = input("Please select an option : ")
-        
-        while choice1 != "1" and choice1 != "2" and choice1 !="3" :
-            choice1 = input("Please select an option : ")
-        
-        if choice1 =="3":
+        choice1 = print_menu(["By Gold medal","By total of medals"])
+
+        if choice1 =="#":
             break
             
         pivot = df.pivot_table(index='Country', columns='Medal_type', aggfunc='size', fill_value=0)
@@ -131,12 +108,8 @@ while True :
             print(f"Third place {order.loc[2,'Country']}")
         
 
-    elif choice == "3":
+    elif choice == "#":
         break
-    
-    else:
-        print("invalid choice")
-        continue 
 
     b = input("Quit(1) or continue(2) ? ")
     while b !="1" and b!="2" :
