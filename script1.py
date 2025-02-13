@@ -112,7 +112,6 @@ while True :
         if choice1 =="3":
             break
             
-        print(df['Medal_type'].unique())
         pivot = df.pivot_table(index='Country', columns='Medal_type', aggfunc='size', fill_value=0)
         pivot['Total']=pivot['Gold Medal'] + pivot['Silver Medal'] + pivot['Bronze Medal']
 
