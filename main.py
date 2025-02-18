@@ -16,83 +16,84 @@ df = pd.read_csv(url, delimiter=';')
 
 #Menu 
 
-while True :
-    choice = print_menu(["Number of medals by country","Medals count podium"])
+def app():
+    while True :
+        choice = print_menu(["Number of medals by country","Medals count podium"])
 
-    if choice == "1": #Number of medals by country
-        choice1 = print_menu(["Total","By discipline","By medal type"])
-        if choice1 == "#":
-            break
+        if choice == "1": #Number of medals by country
+            choice1 = print_menu(["Total","By discipline","By medal type"])
+            if choice1 == "#":
+                break
 
-        #select a country
-        user_country = "blah blah" #condition to enter the loop
-        while df[df['Country'] == user_country].empty :
+            #select a country
+            user_country = "blah blah" #condition to enter the loop
+            while df[df['Country'] == user_country].empty :
             #Ask the User to choose a Country 
-            user_country = input("Choose a Country :" )
+                user_country = input("Choose a Country :" )
             # filter Country by the input of the user
-            country_data = df[df['Country'] == user_country]
-            if df[df['Country'] == user_country].empty :
-                print(f"There's no Country named like this in this database")
+                country_data = df[df['Country'] == user_country]
+                if df[df['Country'] == user_country].empty :
+                    print(f"There's no Country named like this in this database")
              
-        if choice1 == "1" :     
-            # Count the total medals of the chosen country 
-            total_medals = country_data.shape[0]
-            print(f"Total medals for {user_country}: {total_medals}")
+            if choice1 == "1" :     
+                # Count the total medals of the chosen country 
+                total_medals = country_data.shape[0]
+                print(f"Total medals for {user_country}: {total_medals}")
          
-        elif choice1 == "2" : #medals by discipline
-            choice2 = print_menu(["Total","By medal type"])
+            elif choice1 == "2" : #medals by discipline
+                choice2 = print_menu(["Total","By medal type"])
             
-            if choice2 == "#" :
-                break    
+                if choice2 == "#" :
+                    break    
 
             #select a discipline
-            user_discipline = "blah blah"
-            while df[df['Discipline'] == user_discipline].empty :
+                user_discipline = "blah blah"
+                while df[df['Discipline'] == user_discipline].empty :
                 #Ask the User to choose a Discipline 
-                print(df['Discipline'].unique())
-                user_discipline = input("Choose a discipline :" )
-                # filter discipline by the input of the user
-                discipline_data = df[df['Discipline'] == user_discipline]
-                if df[df['Discipline'] == user_discipline].empty :
                     print(df['Discipline'].unique())
-                    print(f"There's no Discipline named like this in this database")
+                    user_discipline = input("Choose a discipline :" )
+                # filter discipline by the input of the user
+                    discipline_data = df[df['Discipline'] == user_discipline]
+                    if df[df['Discipline'] == user_discipline].empty :
+                        print(df['Discipline'].unique())
+                        print(f"There's no Discipline named like this in this database")
 
-            if country_data[country_data['Discipline'] == user_discipline].empty :
-                    print(f"The country did not win any medals in this discipline")
-                    break
-            elif choice2 == "1" :    
+                if country_data[country_data['Discipline'] == user_discipline].empty :
+                        print(f"The country did not win any medals in this discipline")
+                        break
+                elif choice2 == "1" :    
                 # Count the total medals of the chosen discipline 
-                total_medals = discipline_data.shape[0]
-                print(f"Total medals for {user_country} in {user_discipline}: {total_medals}")
+                    total_medals = discipline_data.shape[0]
+                    print(f"Total medals for {user_country} in {user_discipline}: {total_medals}")
             
-            elif choice2 == "2" :
+                elif choice2 == "2" :
                 # count the medals by medal type in a discipline
-                medal_gold = discipline_data[discipline_data['Medal_type']=="Gold Medal"].shape[0]
-                medal_silver = discipline_data[discipline_data['Medal_type']=="Silver Medal"].shape[0]
-                medal_bronze = discipline_data[discipline_data['Medal_type']=="Bronze Medal"].shape[0]
-                print(f"Total gold medals for {user_country} in {user_discipline}: {medal_gold}")
-                print(f"Total silver medals for {user_country} in {user_discipline}: {medal_silver}")
-                print(f"Total bronze medals for {user_country} in {user_discipline}: {medal_bronze}")
+                    medal_gold = discipline_data[discipline_data['Medal_type']=="Gold Medal"].shape[0]
+                    medal_silver = discipline_data[discipline_data['Medal_type']=="Silver Medal"].shape[0]
+                    medal_bronze = discipline_data[discipline_data['Medal_type']=="Bronze Medal"].shape[0]
+                    print(f"Total gold medals for {user_country} in {user_discipline}: {medal_gold}")
+                    print(f"Total silver medals for {user_country} in {user_discipline}: {medal_silver}")
+                    print(f"Total bronze medals for {user_country} in {user_discipline}: {medal_bronze}")
             
 
-        elif choice1 == "3" :
+            elif choice1 == "3" :
             #count the medals by medal type
-            medal_gold = country_data[country_data['Medal_type']=="Gold Medal"].shape[0]
-            medal_silver = country_data[country_data['Medal_type']=="Silver Medal"].shape[0]
-            medal_bronze = country_data[country_data['Medal_type']=="Bronze Medal"].shape[0]
-            print(f"Total gold medals for {user_country} : {medal_gold}")
-            print(f"Total silver medals for {user_country} : {medal_silver}")
-            print(f"Total bronze medals for {user_country} : {medal_bronze}")
+                medal_gold = country_data[country_data['Medal_type']=="Gold Medal"].shape[0]
+                medal_silver = country_data[country_data['Medal_type']=="Silver Medal"].shape[0]
+                medal_bronze = country_data[country_data['Medal_type']=="Bronze Medal"].shape[0]
+                print(f"Total gold medals for {user_country} : {medal_gold}")
+                print(f"Total silver medals for {user_country} : {medal_silver}")
+                print(f"Total bronze medals for {user_country} : {medal_bronze}")
  
  
-    elif choice == "2":
-        choice1 = print_menu(["By Gold medal","By total of medals"])
+        elif choice == "2":
+            choice1 = print_menu(["By Gold medal","By total of medals"])
 
-        if choice1 =="#":
-            break
+            if choice1 =="#":
+                break
             
-        pivot = df.pivot_table(index='Country', columns='Medal_type', aggfunc='size', fill_value=0)
-        pivot['Total']=pivot['Gold Medal'] + pivot['Silver Medal'] + pivot['Bronze Medal']
+            pivot = df.pivot_table(index='Country', columns='Medal_type', aggfunc='size', fill_value=0)
+            pivot['Total']=pivot['Gold Medal'] + pivot['Silver Medal'] + pivot['Bronze Medal']
 
         if choice1 == "1":
             order = pivot.sort_values(by=['Total'], ascending=[False]).reset_index()
@@ -108,13 +109,16 @@ while True :
             print(f"Third place {order.loc[2,'Country']}")
         
 
-    elif choice == "#":
-        break
+        elif choice == "#":
+            break
 
-    b = input("Quit(1) or continue(2) ? ")
-    while b !="1" and b!="2" :
         b = input("Quit(1) or continue(2) ? ")
-    if b == "1" :
-        break
+        while b !="1" and b!="2" :
+          b = input("Quit(1) or continue(2) ? ")
+        if b == "1" :
+           break
 
-print("All the best")
+    print("All the best")
+
+
+app()
