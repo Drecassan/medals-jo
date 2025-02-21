@@ -2,7 +2,7 @@
 
 ## Projet Objective 
 
-The goal of this project is to make database analysis accessible to anyone who wants to extract information about the 2024 Olympic Games. Our goal is to simplify the interpretation of results so that they are understandable by everyone, regardless of their level of data science.
+The goal of this project is to make database analyses accessible to anyone who wants to extract information about the 2024 Olympic Games. Our goal is to simplify the interpretation of results so that they are understandable by everyone, regardless of their level of data science.
 
 
 ## Dataset
