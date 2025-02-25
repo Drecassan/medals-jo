@@ -7,11 +7,11 @@
 ############################################
 
 import pandas as pd
-from Tools.menu import print_menu
-from Tools.search import search
-from Tools.analyse import count_rows, count_medal_type
+from menu import print_menu
+from search import search
+from analyse import count_rows, count_medal_type, list_podium
 
-# Load CSV file from url 
+# Load CSV file from url
 url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
 
 df = pd.read_csv(url, delimiter=';')
@@ -70,9 +70,9 @@ def app():
         elif choice == "#":
             break
 
-        b = input("Quit(1) or continue(2) ? ")
+        b = input("Quit(1) or continue(2) ? :")
         while b !="1" and b!="2" :
-          b = input("Quit(1) or continue(2) ? ")
+          b = input("Quit(1) or continue(2) ? :")
         if b == "1" :
            break
 
