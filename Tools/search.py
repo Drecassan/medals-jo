@@ -1,5 +1,10 @@
 import pandas as pd
 
+url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
+
+df = pd.read_csv(url, delimiter=';')
+
+
 def search(variable):
     k=0
     user_choice = "blah blah" #condition to enter the loop
