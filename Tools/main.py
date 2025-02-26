@@ -18,65 +18,60 @@ df = pd.read_csv(url, delimiter=';')
 
 #Menu 
 
-def app():
-    while True :
-        choice = print_menu(["Number of medals by country","Medals count podium"])
+while True :
+    choice = print_menu(["Number of medals by country","Medals count podium"])
 
-        if choice == "1": #Number of medals by country
-            choice1 = print_menu(["Total","By discipline","By medal type"])
-            if choice1 == "#":
-                break
-
-            #select a country
-            (country_data, user_country)=search('Country') 
-            if choice1 == "1" :     
-                # Count the total medals of the chosen country 
-                count_rows(country_data)
-         
-            elif choice1 == "2" : #medals by discipline
-                choice2 = print_menu(["Total","By medal type"])
-            
-                if choice2 == "#" :
-                    break    
-
-            #select a discipline
-                (discipline_data, user_discipline)=search('Discipline')
-                country_discipline_data=pd.merge(country_data,discipline_data, on='Discipline')
-                if country_discipline_data.empty :
-                        print(f"The country did not win any medals in this discipline")
-                        break
-                elif choice2 == "1" :    
-                # Count the total medals of the chosen discipline 
-                    count_rows(country_discipline_data)
-            
-                elif choice2 == "2" :
-                # count the medals by medal type in a discipline
-                    count_medal_type(country_discipline_data)
-            
-
-            elif choice1 == "3" :
-            #count the medals by medal type
-                count_medal_type(country_data)
- 
-        elif choice == "2":
-            choice1 = print_menu(["By Gold medal","By total of medals"])
-
-            if choice1 =="#":
-                break
-            else :
-                list_podium(df,choice1)
-        
-
-        elif choice == "#":
+    if choice == "1": #Number of medals by country
+        choice1 = print_menu(["Total","By discipline","By medal type"])
+        if choice1 == "#":
             break
 
+        #select a country
+        (country_data, user_country)=search('Country') 
+        if choice1 == "1" :     
+            # Count the total medals of the chosen country 
+            count_rows(country_data)
+     
+        elif choice1 == "2" : #medals by discipline
+            choice2 = print_menu(["Total","By medal type"])
+        
+            if choice2 == "#" :
+                break    
+
+        #select a discipline
+            (discipline_data, user_discipline)=search('Discipline')
+            country_discipline_data=pd.merge(country_data,discipline_data, on='Discipline')
+            if country_discipline_data.empty :
+                    print(f"The country did not win any medals in this discipline")
+                    break
+            elif choice2 == "1" :    
+            # Count the total medals of the chosen discipline 
+                count_rows(country_discipline_data)
+            
+            elif choice2 == "2" :
+            # count the medals by medal type in a discipline
+                count_medal_type(country_discipline_data)
+            
+
+        elif choice1 == "3" :
+        #count the medals by medal type
+            count_medal_type(country_data)
+ 
+    elif choice == "2":
+        choice1 = print_menu(["By Gold medal","By total of medals"])
+
+        if choice1 =="#":
+            break
+        else :
+            list_podium(df,choice1)
+        
+
+    elif choice == "#":
+        break
+
+    b = input("Quit(1) or continue(2) ? :")
+    while b !="1" and b!="2" :
         b = input("Quit(1) or continue(2) ? :")
-        while b !="1" and b!="2" :
-          b = input("Quit(1) or continue(2) ? :")
-        if b == "1" :
-           break
-
-    print("All the best")
-
-
-app()
+    if b == "1" :
+        break
+print("All the best")
