@@ -1,1 +1,0 @@
-#preparation du fichier pour la fenetre
