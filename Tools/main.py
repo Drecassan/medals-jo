@@ -19,7 +19,7 @@ df = pd.read_csv(url, delimiter=';')
 #Menu 
 
 while True :
-    choice = print_menu(["Number of medals by country","Medals count podium","Number of medals for an athlete"])
+    choice = print_menu(["Number of medals by country","Medals count podium by country","Number of medals for an athlete", "Medals count podium by athlete"])
 
     if choice == "1": #Number of medals by country
         choice1 = print_menu(["Total","By discipline","By medal type"])
@@ -63,7 +63,7 @@ while True :
         if choice1 =="#":
             break
         else :
-            list_podium(df,choice1)
+            list_podium(df,choice1,3)
         
     elif choice == "3":
       choice1=print_menu["All","By medal_type"]
@@ -71,6 +71,13 @@ while True :
             break
       else :
         count_medal_athlete(df, choice1)
+    elif choice == "4":
+        choice1 = print_menu(["By Gold medal","By total of medals"])
+
+        if choice1 =="#":
+            break
+        else :
+            list_podium(df,choice1,'Country')
       
     elif choice == "#":
         break
