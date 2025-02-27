@@ -49,9 +49,6 @@ They can quit the programm at any time and do as much analysis as they want.
 ### Demonstration
 You can run the demo to have an example of our algorithm. 
 
-## Roadmap
-mettre la roadmap
-
 ## Authors
 This project is a part of the "Management de projet digital" course of the SEP master at URCA, class of 2024-2025 and was carried out by :
 
