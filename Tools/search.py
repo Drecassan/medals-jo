@@ -5,7 +5,7 @@ url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b9
 df = pd.read_csv(url, delimiter=';')
 
 
-def search(variable):
+def search(variable: str):
     k=0
     user_choice = "blah blah" #condition to enter the loop
     while (df[df[variable] == user_choice].empty) and (k<15) :
