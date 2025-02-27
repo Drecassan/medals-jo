@@ -31,7 +31,15 @@ All the categories and values are in english in this data base.
 
 ## Repository Structure 
 The reposutory is organized as follows :
-Ranger le Git pour remplir le paragraphe.
+• Tools, repertory of the functions
+    • analyse.py : functions analyses
+    • main.py : main script of the algorithm
+    • menu.py : definition of the tree structure
+    • search.py : function to search into the database
+• test_functions, repertory of the tests
+    • tests.py : test of the function search
+• Rapport.odt, report of the project
+• demo.exe, demostration of the algorithm
 
 ## Usage
 ### Operation
@@ -39,7 +47,7 @@ Our algorithm is organised like a decision tree. At each step, the user must cho
 They can quit the programm at any time and do as much analysis as they want.
 
 ### Demonstration
-mettre la démo
+You can run the demo to have an example of our algorithm. 
 
 ## Roadmap
 mettre la roadmap
