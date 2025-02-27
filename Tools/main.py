@@ -63,7 +63,7 @@ while True :
         if choice1 =="#":
             break
         else :
-            list_podium(df,choice1,3)
+            list_podium(df,choice1,'Country',3)
         
     elif choice == "3":
       choice1=print_menu["All","By medal_type"]
@@ -77,7 +77,7 @@ while True :
         if choice1 =="#":
             break
         else :
-            list_podium(df,choice1,'Country')
+            list_top(df,choice1)
       
     elif choice == "#":
         break
