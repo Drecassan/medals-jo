@@ -17,20 +17,18 @@ def count_medal_type(data: pd.DataFrame) -> None:
     print(f"Total silver medals earned : {medal_silver}")
     print(f"Total bronze medals earned : {medal_bronze}")
 
-def list_podium(df: pd.DataFrame,type: int) -> None:
-    pivot = df.pivot_table(index='Country', columns='Medal_type', aggfunc='size', fill_value=0)
+def list_podium(df: pd.DataFrame,type: int, variable: str, top:int) -> None:
+    pivot = df.pivot_table(index=variable, columns='Medal_type', aggfunc='size', fill_value=0)
     pivot['Total']=pivot['Gold Medal'] + pivot['Silver Medal'] + pivot['Bronze Medal']
     if type == "1":
         order = pivot.sort_values(by=['Total'], ascending=[False]).reset_index()
-        print(f"First place {order.loc[0,'Country']}")
-        print(f"Second place {order.loc[1,'Country']}")
-        print(f"Third place {order.loc[2,'Country']}")    
+        for i in range(top):
+        print(f"Place {i+1} {order.loc[i,variable]}")
     else:
         order = pivot.sort_values(by=["Gold Medal", "Silver Medal", "Bronze Medal"], 
                               ascending=[False, False, False]).reset_index()
-        print(f"First place {order.loc[0,'Country']}")
-        print(f"Second place {order.loc[1,'Country']}")
-        print(f"Third place {order.loc[2,'Country']}")
+        for i in range(top):
+        print(f"Place {i+1} {order.loc[i,variable]}")
         
 def count_medal_athlete(data: pd.Data.Frame, type : int) -> None:
   Name=search('Name')
@@ -43,5 +41,11 @@ def count_medal_athlete(data: pd.Data.Frame, type : int) -> None:
     count_rows(athlete_data)
   else :
     count_medal_type(athlete_data)
+    
+    
+def list_top(data: pd.Data.Frame, type: int, top: int)-> None:
+  top = input("How many athlete do you want ? ")
+  list_podium(data,type,'Name', top)
+  
     
         
