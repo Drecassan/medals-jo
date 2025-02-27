@@ -30,16 +30,19 @@ All the categories and values are in english in this data base.
 
 
 ## Repository Structure 
-The reposutory is organized as follows :
-• Tools, repertory of the functions
-    • analyse.py : functions analyses
-    • main.py : main script of the algorithm
-    • menu.py : definition of the tree structure
-    • search.py : function to search into the database
-• test_functions, repertory of the tests
-    • tests.py : test of the function search
-• Rapport.odt, report of the project
-• demo.exe, demostration of the algorithm
+The reposutory is organized as follows :  
+- **Tools**, repertory of the functions  
+  • `analyse.py` : functions analyses  
+  • `main.py` : main script of the algorithm  
+  • `menu.py` : definition of the tree structure  
+  • `search.py` : function to search into the database  
+
+- **test_functions**, repertory of the tests  
+  • `tests.py` : test of the function search  
+
+• `Rapport.odt`, report of the project  
+
+• `demo.exe`, demonstration of the algorithm 
 
 ## Usage
 ### Operation
