@@ -1,6 +1,6 @@
 import pandas as pd
 
-def count_athlete(data: pd.Data.Frame, type : int) -> None:
+def count_athlete(data: pd.Data.Frame) -> None:
   (athlete_data, user_athlete)=search(data, 'Name')
   choice = print_menu(["Total","By medal type"])
   
@@ -15,7 +15,7 @@ def count_athlete(data: pd.Data.Frame, type : int) -> None:
     print(f'{user_athlete} earned {medals[0]} bronze medal(s)')
     
 
-def podium_athlete(data: pd.Data.Frame, type: str, top: int)-> None:
+def podium_athlete(data: pd.Data.Frame)-> None:
   k=0
   while k<15:
     try:
