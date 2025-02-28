@@ -4,11 +4,9 @@ from ..manipulation_data/search import search, cut_data
 from ..analyse_data/country import podium_country, count_country, count_countr_discipline
 from ..analyse_data/athlete import podium_athlete, count_athlete
 from welcom import write_welcom
+from ..manipulation_data/clean import clean_data
 
-# Load CSV file from url
-url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
-
-df = pd.read_csv(url, delimiter=';')
+df=clean_data()
 
 #Menu 
 def app() -> None:
@@ -19,9 +17,9 @@ def app() -> None:
   if choice == "3" : #Statistics by Gender
     choice1 = print_menu(["Men","Women"])
     if choice1 == 1: #Men
-      df2=cut_data(df, 'Gender', 'M')
+      df2=cut_data(df, 'gender', 'M')
     else :
-      df2=cut_data(df, 'Gender','W')
+      df2=cut_data(df, 'gender','W')
       
     choice2 = print_menu(["Number of medals","Medals count podium"])
     if choice2 == "1" #Number of medals
