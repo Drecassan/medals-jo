@@ -1,4 +1,5 @@
 import pandas as pd
+from search import search
 
 def count_rows(data: pd.DataFrame) -> None :
   
@@ -7,7 +8,7 @@ def count_rows(data: pd.DataFrame) -> None :
         print(f"There is {total} medal earned")
     else :
         print(f"There are {total} medals earned")
-    -> None
+        None
 
 def count_medal_type(data: pd.DataFrame) -> None:
     medal_gold = data[data['Medal_type']=="Gold Medal"].shape[0]
@@ -23,20 +24,19 @@ def list_podium(df: pd.DataFrame,type: int, variable: str, top:int) -> None:
     if type == "1":
         order = pivot.sort_values(by=['Total'], ascending=[False]).reset_index()
         for i in range(top):
-        print(f"Place {i+1} {order.loc[i,variable]}")
+          print(f"Place {i+1} {order.loc[i,variable]}")
     else:
         order = pivot.sort_values(by=["Gold Medal", "Silver Medal", "Bronze Medal"], 
                               ascending=[False, False, False]).reset_index()
         for i in range(top):
-        print(f"Place {i+1} {order.loc[i,variable]}")
+          print(f"Place {i+1} {order.loc[i,variable]}")
         
 def count_medal_athlete(data: pd.Data.Frame, type : int) -> None:
-  Name=search('Name')
+  (data_made,Name)=search('Name')
   #select an athlete
   (athlete_data, user_athlete)=search('Name')
   if athlete_data.empty :
     print(f"The athlete did not win any medals in this discipline")
-    break
   elif type == "1" :
     count_rows(athlete_data)
   else :
