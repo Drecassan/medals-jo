@@ -1,5 +1,7 @@
 import pandas as pd
 
+from manipulation_data/search import search
+
 def count_rows(data: pd.DataFrame) -> None :
   
     total=data.shape[0]
@@ -7,7 +9,6 @@ def count_rows(data: pd.DataFrame) -> None :
         print(f"There is {total} medal earned")
     else :
         print(f"There are {total} medals earned")
-    -> None
 
 def count_medal_type(data: pd.DataFrame) -> None:
     medal_gold = data[data['Medal_type']=="Gold Medal"].shape[0]
