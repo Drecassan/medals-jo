@@ -20,7 +20,9 @@ def print_menu(option) :
       print("this is not an option")
   if k>=15 :
     print("Too many errors")
-    choice = '#'
-    return(choice)
-  else:
-    return(choice)
+    exit()
+  elif choice == "#":
+    print("All the best")
+    exit()
+  
+  return(choice)
