@@ -5,7 +5,7 @@ from ..manipulation_data/count import count_rows, count_medal_type
 from podium import list_podium
 
 def count_country(df: pd.DataFrame) -> None :
-  (country_data, user_country)=search(df, 'Country')
+  (country_data, user_country)=search(df, 'country')
   choice = print_menu(["Total","By medal type"])
   
   if choice == "1" : #total
@@ -19,8 +19,8 @@ def count_country(df: pd.DataFrame) -> None :
     print(f'{user_country} earned {medals[0]} bronze medal(s)')
   
 def count_country_discipline(df: pd.DataFrame) -> None :
-  (country_data, user_country)=search(df, 'Country')
-  (discipline_data, user_discipline)=search(df, 'Discipline')
+  (country_data, user_country)=search(df, 'country')
+  (discipline_data, user_discipline)=search(df, 'discipline')
   country_disipline_data=pd.merge(country_data,discipline_data, on='Discipline')
   
   if country_discipline_data.empty :
@@ -41,7 +41,7 @@ def count_country_discipline(df: pd.DataFrame) -> None :
 
 def podium_country(df: pd.DataFrame) -> None:
   choice = print_menu(["Total","By medal type"])
-    list_podium(df, choice, 'Country', 3)
+    list_podium(df, choice, 'country', 3)
 
   
     
