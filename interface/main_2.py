@@ -8,8 +8,8 @@
 
 import pandas as pd
 from menu import print_menu
-from search import search
-from analyse import count_rows, count_medal_type, list_podium
+from ..manipulation_data/search import search
+from ..analyse_data/analyse import count_rows, count_medal_type, list_podium, list_top
 
 # Load CSV file from url
 url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
