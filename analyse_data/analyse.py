@@ -45,8 +45,12 @@ def count_medal_athlete(data: pd.Data.Frame, type : int) -> None:
     
     
 def list_top(data: pd.Data.Frame, type: int, top: int)-> None:
+
+
   top = input("How many athlete do you want ? ")
   list_podium(data,type,'Name', top)
   
     
         
+
+#sert plus à rien
