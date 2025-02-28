@@ -3,6 +3,7 @@ from menu import print_menu
 from ..manipulation_data/search import search, cut_data
 from ..analyse_data/country import podium_country, count_country, count_countr_discipline
 from ..analyse_data/athlete import podium_athlete, count_athlete
+from welcom import write_welcom
 
 # Load CSV file from url
 url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
@@ -11,7 +12,7 @@ df = pd.read_csv(url, delimiter=';')
 
 #Menu 
 def app() -> None:
-  welcom() #faire la fonction
+  write_welcom() 
   
   choice = print_menu(["Statistics by Country", "Statistics by Athlete", "Statistics by gender"])
     
