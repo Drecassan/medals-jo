@@ -1,7 +1,7 @@
 import pandas as pd
 
 def count_athlete(data: pd.Data.Frame) -> None:
-  (athlete_data, user_athlete)=search(data, 'Name')
+  (athlete_data, user_athlete)=search(data, 'name')
   choice = print_menu(["Total","By medal type"])
   
   if choice == "1" : #total
@@ -29,4 +29,4 @@ def podium_athlete(data: pd.Data.Frame)-> None:
     exit()   
     
   choice = print_menu(["Total","By medal type"])
-  list_podium(df, choice, 'Name', top)
+  list_podium(df, choice, 'name', top)
