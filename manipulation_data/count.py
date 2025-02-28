@@ -1,0 +1,11 @@
+import pandas as pd
+
+def count_medal_type(data: pd.DataFrame):
+    medal_gold = data[data['Medal_type']=="Gold Medal"].shape[0]
+    medal_silver = data[data['Medal_type']=="Silver Medal"].shape[0]
+    medal_bronze = data[data['Medal_type']=="Bronze Medal"].shape[0]
+    return(medal_gold, medal_silver, medal_bronze)
+  
+def count_rows(data: pd.DataFrame):
+    total=data.shape[0]
+    return(total)
