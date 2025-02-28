@@ -1,7 +1,7 @@
 import pandas as pd
 
 def count_athlete(data: pd.Data.Frame, type : int) -> None:
-  (athlete_data, user_athlete)=search('Name')
+  (athlete_data, user_athlete)=search(data, 'Name')
   choice = print_menu(["Total","By medal type"])
   
   if choice == "1" : #total
