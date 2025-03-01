@@ -6,38 +6,74 @@ from unittest.mock import patch
 
 # Ajouter le dossier parent (mon_projet) au sys.path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from Tools.search import search
+
+from manipulation_data.search import search, cut_data
+from manipulation_data.clean import clean_data
 
 url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
-df_jeu = pd.read_csv(url, delimiter=';')
+df_jeu_maj = pd.read_csv(url, delimiter=';')
+df_jeu = clean_data()
 
 class TestSearchFunction(unittest.TestCase):
 
     def setUp(self):
-        """Créer un DataFrame factice pour les tests"""
+        """Création d'un DataFrame de test."""
+        self.df = df_jeu_maj
+    
+
+    @patch('builtins.input', side_effect=['Judo'])
+    def test_valid_input_1(self, mock_input):
+        """Teste une entrée correcte du premier coup."""
+        result, choice = search(self.df, 'Discipline')
+        expected = self.df[self.df['Discipline'] == 'Judo']
+        pd.testing.assert_frame_equal(result, expected)
+        self.assertEqual(choice, 'Judo')
+
+    @patch('builtins.input', side_effect=['Wrong', 'Judo'])
+    def test_correct_input_after_error_1(self, mock_input):
+        """Teste une correction d'entrée après une erreur initiale."""
+        result, choice = search(self.df, 'Discipline')
+        expected = self.df[self.df['Discipline'] == 'Judo']
+        pd.testing.assert_frame_equal(result, expected)
+        self.assertEqual(choice, 'Judo')
+
+    @patch('builtins.input', side_effect=['Wrong'] * 15)
+    def test_too_many_errors_1(self, mock_input):
+        """Teste le cas où trop d'erreurs sont commises."""
+        result = search(self.df, 'Discipline')
+        self.assertEqual(result, "Too many errors") 
+
+
+class Test_cut(unittest.TestCase) :
+    """
+    class de fonction qui va tester la fonctiion cut_data
+    """
+    def setUp(self):
+        """Prépare un DataFrame de test."""
         self.df = df_jeu
+        
 
-    @patch("builtins.input", side_effect=["Discipline", "Judo"])  # Simule choix d'une colonne et d'une valeur valide
-    def test_valid_value(self, mock_input):
-        """Test si la fonction filtre correctement sur une valeur existante"""
-        result_df, user_choice = search(self.df, "Discipline")
-        self.assertEqual(user_choice, "Judo")
-        self.assertTrue((result_df["Discipline"] == "Judo").all())
+    def test_valid_selection(self):
+        """Test si la sélection est correcte pour une valeur existante."""
+        result = cut_data(self.df, 'discipline', 'Judo')
+        expected = self.df[self.df['discipline'] == 'Judo']
+        pd.testing.assert_frame_equal(result, expected)
 
-    @patch("builtins.input", side_effect=["fejhfzj", "Discipline", "Judo"])  # Simule mauvais choix de colonne puis correction
-    def test_invalid_column_then_valid(self, mock_input):
-        """Test si la fonction gère un mauvais nom de colonne puis une correction"""
-        result_df, user_choice = search(self.df, "fejhfzj")  # "Ville" n'existe pas
-        self.assertEqual(user_choice, "Judo")
-        self.assertTrue((result_df["Discipline"] == "Judo").all())
+    def test_no_match(self):
+        """Test si la fonction retourne un DataFrame vide quand aucune valeur ne correspond."""
+        result = cut_data(self.df, 'discipline', 'le bascket')
+        self.assertTrue(result.empty)
 
-    @patch("builtins.input", side_effect=["Discipline", "holala", "Judo"])  # Simule un mauvais choix de valeur puis correction
-    def test_invalid_value_then_valid(self, mock_input):
-        """Test si la fonction gère une valeur incorrecte puis une correction"""
-        result_df, user_choice = search(self.df, "Discipline")
-        self.assertEqual(user_choice, "Judo")
-        self.assertTrue((result_df["Discipline"] == "Judo").all())
+    def test_non_existent_column(self):
+        """Test si une erreur est levée si la colonne n'existe pas."""
+        with self.assertRaises(KeyError):
+            cut_data(self.df, 'C', 'Judo')
 
+    def test_empty_dataframe(self):
+        """Test sur un DataFrame vide."""
+        empty_df = pd.DataFrame(columns=['discipline', 'medal_type'])
+        result = cut_data(empty_df, 'discipline', 'Judo')
+        self.assertTrue(result.empty)
 
 
 if __name__ == "__main__":
