@@ -1,3 +1,20 @@
+
+import pandas as pd
+import sys
+import os
+
+
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from interface.menu import print_menu
+
+from manipulation_data.search import search, cut_data
+from analyse_data.country import podium_country, count_country, count_country_discipline
+from analyse_data.athlete import podium_athlete, count_athlete
+from manipulation_data.clean import clean_data
+
+
+
 import pandas as pd
 
 def count_athlete(data: pd.Data.Frame) -> None:

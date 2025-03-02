@@ -10,3 +10,5 @@ def count_rows(data: pd.DataFrame):
     if not isinstance(data, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
     return data.shape[0]
+
+
