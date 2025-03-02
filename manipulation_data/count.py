@@ -7,5 +7,6 @@ def count_medal_type(data: pd.DataFrame):
     return(medal_gold, medal_silver, medal_bronze)
   
 def count_rows(data: pd.DataFrame):
-    total=data.shape[0]
-    return(total)
+    if not isinstance(data, pd.DataFrame):
+        raise TypeError("L'entrée doit être un DataFrame")
+    return data.shape[0]
