@@ -6,7 +6,7 @@
 ## Version : 1
 ############################################ 
 
-def print_menu(option) :
+def print_menu(option : list[str]) -> None :
   list = [f"{i}" for i in range(1,len(option)+1)]+['#']
   k=0
   choice=0
@@ -19,10 +19,9 @@ def print_menu(option) :
     if choice not in list:
       print("this is not an option")
   if k>=15 :
-    print("Too many errors")
-    exit()
+    return("Too many errors")
   elif choice == "#":
-    print("All the best")
-    exit()
-  
-  return(choice)
+    return("All the best")
+  else:
+    return(choice)
+
