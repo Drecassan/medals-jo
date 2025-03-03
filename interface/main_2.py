@@ -14,6 +14,7 @@ import pandas as pd
 from menu import print_menu
 from manipulation_data.search import search
 from analyse_data.analyse import count_rows, count_medal_type, list_podium, list_top
+from analyse_data.athlete import count_athlete
 
 # Load CSV file from url
 url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
@@ -74,7 +75,7 @@ while True :
       if choice1 == "#":
             break
       else :
-        count_medal_athlete(df, choice1)
+        count_athlete(df, choice1)
     elif choice == "4":
         choice1 = print_menu(["By Gold medal","By total of medals"])
 

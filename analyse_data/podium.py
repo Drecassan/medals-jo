@@ -7,11 +7,11 @@ def list_podium(df: pd.DataFrame, type: str, variable: str, top:int) -> None:
     if type == "1":
         order = pivot.sort_values(by=['total'], ascending=[False]).reset_index()
         for i in range(top):
-        print(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"total"]} medals')
+            print(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"total"]} medals')
     else:
         order = pivot.sort_values(by=["Gold Medal", "Silver Medal", "Bronze Medal"], 
                               ascending=[False, False, False]).reset_index()
         for i in range(top):
-        print(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"Gold Medal"]} gold medals, {order.loc[i,"Silver Medal"]} silver medals and {order.loc[i,"Bronze Medal"] bronze medals}')
+            print(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"Gold Medal"]} gold medals, {order.loc[i,"Silver Medal"]} silver medals and {order.loc[i,"Bronze Medal"]} bronze medals')
 
   

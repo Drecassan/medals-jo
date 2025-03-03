@@ -10,8 +10,9 @@ from interface.menu import print_menu
 
 from manipulation_data.search import search, cut_data
 from analyse_data.country import podium_country, count_country, count_country_discipline
-from analyse_data.athlete import podium_athlete, count_athlete
 from manipulation_data.clean import clean_data
+from manipulation_data.count import count_rows, count_medal_type
+from podium import list_podium
 
 
 
@@ -23,13 +24,13 @@ def count_athlete(data: pd.Data.Frame) -> None:
   
   if choice == "1" : #total
     total = count_rows(athlete_data)
-    print(f '{user_athlete} earned {total} medal(s)')
+    print(f'{user_athlete} earned {total} medal(s)')
   
   else : #by medal type
-    count_medal_type(country_data)
-    print(f'{user_athlete} earned {medals[0]} gold medal(s)')
-    print(f'{user_athlete} earned {medals[0]} silver medal(s)')
-    print(f'{user_athlete} earned {medals[0]} bronze medal(s)')
+    medal_gold, medal_silver, medal_bronze  = count_medal_type(athlete_data)
+    print(f'{user_athlete} earned {medal_gold} gold medal(s)')
+    print(f'{user_athlete} earned {medal_silver} silver medal(s)')
+    print(f'{user_athlete} earned {medal_bronze} bronze medal(s)')
     
 
 def podium_athlete(data: pd.Data.Frame)-> None:
@@ -46,4 +47,4 @@ def podium_athlete(data: pd.Data.Frame)-> None:
     exit()   
     
   choice = print_menu(["Total","By medal type"])
-  list_podium(df, choice, 'name', top)
+  list_podium(data, choice, 'name', top)
