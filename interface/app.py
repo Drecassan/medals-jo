@@ -1,4 +1,3 @@
-import pandas as pd
 import sys
 import os
 
@@ -64,6 +63,4 @@ def app() -> None:
     while b !="1" and b!="2" and k<15:
         b = input("Quit(1) or continue(2) ? :")
         k=k+1
-print("All the best")
-      
-    
+  print("All the best")

@@ -7,7 +7,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from interface.menu import print_menu
 from manipulation_data.search import search
 from manipulation_data.count import count_rows, count_medal_type
-from podium import list_podium
+from analyse_data.podium import list_podium
 
 
 def count_country(df: pd.DataFrame) -> None :
