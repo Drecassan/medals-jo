@@ -6,13 +6,12 @@
 ## Version : 1
 ############################################ 
 
-def print_menu(option : list[str]) -> None :
+def print_menu(option : list[str]):
   list = [f"{i}" for i in range(1,len(option)+1)]+['#']
   k=0
   choice=0
   for i in range(len(option)) :
     print(f"{i+1}. {option[i]}")
-
   while (choice not in list) and (k<15):
     choice = input("Please select an option, (if you want to quit, please press #) :")
     k= k+1
