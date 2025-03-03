@@ -1,6 +1,6 @@
 import pandas as pd
 
-from manipulation_data/search import search
+from manipulation_data.search import search
 
 def count_rows(data: pd.DataFrame) -> None :
   
@@ -24,20 +24,19 @@ def list_podium(df: pd.DataFrame,type: int, variable: str, top:int) -> None:
     if type == "1":
         order = pivot.sort_values(by=['Total'], ascending=[False]).reset_index()
         for i in range(top):
-        print(f"Place {i+1} {order.loc[i,variable]}")
+          print(f"Place {i+1} {order.loc[i,variable]}")
     else:
         order = pivot.sort_values(by=["Gold Medal", "Silver Medal", "Bronze Medal"], 
                               ascending=[False, False, False]).reset_index()
         for i in range(top):
-        print(f"Place {i+1} {order.loc[i,variable]}")
+          print(f"Place {i+1} {order.loc[i,variable]}")
         
 def count_medal_athlete(data: pd.Data.Frame, type : int) -> None:
-  Name=search('Name')
+  Name=search('name')
   #select an athlete
-  (athlete_data, user_athlete)=search('Name')
+  (athlete_data, user_athlete)=search('name')
   if athlete_data.empty :
-    print(f"The athlete did not win any medals in this discipline")
-    break
+    return(f"The athlete did not win any medals in this discipline")
   elif type == "1" :
     count_rows(athlete_data)
   else :
@@ -45,8 +44,6 @@ def count_medal_athlete(data: pd.Data.Frame, type : int) -> None:
     
     
 def list_top(data: pd.Data.Frame, type: int, top: int)-> None:
-
-
   top = input("How many athlete do you want ? ")
   list_podium(data,type,'Name', top)
   

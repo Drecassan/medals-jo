@@ -8,32 +8,36 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from interface.menu import print_menu
 
-from manipulation_data.search import search, cut_data
-from analyse_data.country import podium_country, count_country, count_country_discipline
+from manipulation_data.search import search
 from manipulation_data.clean import clean_data
 from manipulation_data.count import count_rows, count_medal_type
-from podium import list_podium
+from analyse_data.podium import list_podium
 
 
 
 import pandas as pd
 
-def count_athlete(data: pd.Data.Frame) -> None:
-  (athlete_data, user_athlete)=search(data, 'name')
-  choice = print_menu(["Total","By medal type"])
+def count_athlete(data: pd.DataFrame):
+  if not isinstance(data, pd.DataFrame):
+        raise TypeError("L'entrée doit être un DataFrame")
+  elif data.empty:
+    return("This dataframe is empty")
+  else:
+    athlete_data, user_athlete=search(data, 'name')
+    choice = print_menu(["Total","By medal type"])
   
-  if choice == "1" : #total
-    total = count_rows(athlete_data)
-    print(f'{user_athlete} earned {total} medal(s)')
+    if choice == "1" : #total
+      total = count_rows(athlete_data)
+      return(f'{user_athlete} earned {total} medal(s)')
   
-  else : #by medal type
-    medal_gold, medal_silver, medal_bronze  = count_medal_type(athlete_data)
-    print(f'{user_athlete} earned {medal_gold} gold medal(s)')
-    print(f'{user_athlete} earned {medal_silver} silver medal(s)')
-    print(f'{user_athlete} earned {medal_bronze} bronze medal(s)')
+    else : #by medal type
+      medal_gold, medal_silver, medal_bronze  = count_medal_type(athlete_data)
+      return([f'{user_athlete} earned {medal_gold} gold medal(s)',
+              f'{user_athlete} earned {medal_silver} silver medal(s)',
+              f'{user_athlete} earned {medal_bronze} bronze medal(s)'])
     
 
-def podium_athlete(data: pd.Data.Frame)-> None:
+def podium_athlete(data: pd.DataFrame):
   k=0
   while k<15:
     try:
