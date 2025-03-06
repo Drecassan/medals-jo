@@ -44,12 +44,36 @@ class Testcount_country(unittest.TestCase):
         self.assertEqual(result.strip(), expected_output.strip())
 
 
-
-
 class TestPodiumCountry(unittest.TestCase) :
     #fonction a continuer ulterieurement genre demain
     def setUp(self):
-        self.df = clean_data()
+        self.df_correct = clean_data()
+        self.df_badType = ["Ceci n'est pas un dataFrame mais une list[str]"]
+        self.df_incorrect = pd.DataFrame()
+    
+    def test_empty_dataframe_p(self):
+        expected = "This dataframe is empty"
+        result = podium_country(self.df_bad)
+        self.assertEqual(expected,result)
+    
+    def test_other_type_p(self):
+        with self.assertRaises(TypeError):
+            podium_country(self.not_df)
+
+    @patch('builtins.input', side_effect=['2','2'])
+    @patch('sys.stdout', new_callable=StringIO)
+    def test_podium_output_r2(self, mock_input, mock_stdout):
+        expected_output = "Place 1 United States with 13 gold medals, 10 silver medals and 7 bronze medals\nPlace 2 China with 9 gold medals, 4 silver medals and 4 bronze medals"
+        result = podium_country(self.df)
+        self.assertEqual(result.strip(), expected_output.strip())
+    
+    @patch('builtins.input', side_effect=['2','1'])
+    @patch('sys.stdout', new_callable=StringIO)
+    def test_podium_output_r1(self, mock_input, mock_stdout):
+        expected_output = "Place 1 United States with 30 medals\nPlace 2 Great Britain with 28 medals"
+        result = podium_country(self.df)
+        self.assertEqual(result.strip(), expected_output.strip())
+    
 
 if __name__ == "__main__":
     unittest.main()
