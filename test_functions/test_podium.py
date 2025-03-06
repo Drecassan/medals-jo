@@ -43,5 +43,13 @@ class Testcount_country(unittest.TestCase):
         result = count_country(self.df_correct)
         self.assertEqual(result.strip(), expected_output.strip())
 
+
+
+
+class TestPodiumCountry(unittest.TestCase) :
+    #fonction a continuer ulterieurement genre demain
+    def setUp(self):
+        self.df = clean_data()
+
 if __name__ == "__main__":
     unittest.main()
