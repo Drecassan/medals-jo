@@ -52,12 +52,13 @@ def count_country_discipline(df: pd.DataFrame):
     print(f'{user_country} earned {medals[0]} bronze medal(s) in {user_discipline}')
 
 
-def podium_country(df: pd.DataFrame) -> None:
-  choice = print_menu(["Total","By medal type"])
-  list_podium(df, choice, 'country', 3)
-  result = list_podium(df, choice, 'name', top=3)
-  return "\n".join(result)
-
-a = podium_country(clean_data())
-print(a)
-
+def podium_country(df: pd.DataFrame):
+  if not isinstance(df, pd.DataFrame):
+    raise TypeError("L'entrée doit être un DataFrame")
+  elif df.empty:
+    return("This dataframe is empty")
+  else:
+    choice = print_menu(["Total","By medal type"])
+    list_podium(df, choice, 'country', 3)
+    result = list_podium(df, choice, 'name', top=3)
+    return "\n".join(result)
