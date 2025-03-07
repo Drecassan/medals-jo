@@ -4,7 +4,7 @@ import os
 
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from menu import print_menu
+from interface.menu import print_menu
 
 from manipulation_data.search import search, cut_data
 from analyse_data.country import podium_country, count_country, count_country_discipline
