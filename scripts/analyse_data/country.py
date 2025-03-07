@@ -33,23 +33,27 @@ def count_country(df: pd.DataFrame) :
 
 
 def count_country_discipline(df: pd.DataFrame):
-  (country_data, user_country) = search(df, 'country')
-  (discipline_data, user_discipline) = search(df, 'discipline')
-  country_discipline_data = pd.merge(country_data,discipline_data, on='discipline')
+  if not isinstance(df, pd.DataFrame):
+        raise TypeError("L'entrée doit être un DataFrame")
+  elif df.empty:
+    return("This dataframe is empty")
+  else:
+    (country_data, user_country) = search(df, 'country')
+    (discipline_data, user_discipline) = search(df, 'discipline')
+    country_discipline_data = pd.merge(country_data,discipline_data, on='discipline')
   
-  if country_discipline_data.empty :
-    return(f"The country did not win any medals in this discipline")
+    if country_discipline_data.empty :
+      return(f"The country did not win any medals in this discipline")
   
-  choice = print_menu(["Total","By medal type"])
-  if choice == "1": #total
-    total= count_rows(country_discipline_data)
-    print(f'{user_country} won {total} medal(s) in {user_discipline}')
+    choice = print_menu(["Total","By medal type"])
+    if choice == "1": #total
+     total= count_rows(country_discipline_data)
+     return(f'{user_country} won {total} medal(s) in {user_discipline}')
     
-  else : #by medal type
-    medals=count_medal_type(country_discipline_data)
-    print(f'{user_country} earned {medals[0]} gold medal(s) in {user_discipline}')
-    print(f'{user_country} earned {medals[0]} silver medal(s) in {user_discipline}')
-    print(f'{user_country} earned {medals[0]} bronze medal(s) in {user_discipline}')
+    else : #by medal type
+      medals=count_medal_type(country_discipline_data)
+      result = (f'{user_country} earned {medals[0]} gold medal(s) in {user_discipline}\n{user_country} earned {medals[0]} silver medal(s) in {user_discipline}\n{user_country} earned {medals[0]} bronze medal(s) in {user_discipline}')
+      return "\n".join(result)
 
 
 def podium_country(df: pd.DataFrame):
@@ -62,3 +66,5 @@ def podium_country(df: pd.DataFrame):
     list_podium(df, choice, 'country', 3)
     result = list_podium(df, choice, 'name', top=3)
     return "\n".join(result)
+  
+
