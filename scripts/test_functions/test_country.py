@@ -90,26 +90,17 @@ class TestCountryDiscipline(unittest.TestCase):
             podium_country(self.df_badType)
     
     @patch('builtins.input', side_effect=['France','Judo','1'])
-    @patch('sys.stdout', new_callable=StringIO)
-    def test_podium_output_r2(self, mock_input, mock_stdout):
-        expected_output = "France won 600 medal(s) in Judo"
-        result = podium_country(self.df_correct)
-        self.assertEqual(result.strip(), expected_output.strip())
-        #okay that is working but it is 10 not 600 of course
-    
-    @patch('builtins.input', side_effect=['France','Judo','2'])
     def test_podium_output_r2(self, mock_input):
         expected_output = "France won 600 medal(s) in Judo"
         result = podium_country(self.df_correct)
-        self.assertEqual(result, expected_output)
+        self.assertEqual(result.strip(), expected_output.strip())
         #okay that is working but it is 10 not 600 of course
     
     @patch('builtins.input', side_effect=['Mongolia','Canoe Slalom'])
-    @patch('sys.stdout', new_callable=StringIO)
-    def test_podium_output_r1(self, mock_input, mock_stdout):
+    def test_podium_output_r1(self, mock_input):
         expected_output = "The country did not win any medals in this discipline"
         result = podium_country(self.df_correct)
-        self.assertEqual(result.strip(), expected_output.strip())
+        self.assertEqual(result, expected_output)
 
 
 if __name__ == "__main__":
