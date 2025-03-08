@@ -7,5 +7,34 @@ from io import StringIO
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from analyse_data.country import count_country, count_country_discipline, podium_country
+from analyse_data.podium import list_podium
 from manipulation_data.clean import clean_data
+
+class TestListPodium(unittest.TestCase):
+
+
+    def setUp(self):
+        self.df_correct = clean_data()
+        self.df_badType = ["This is a list or string"]
+        self.df_empty = pd.DataFrame()
+    
+    def test_empty_dataframe(self):
+        expected = "This dataframe is empty"
+        result = list_podium(self.df_empty, type = '1', variable = 'discipline', top = 5)
+        self.assertEqual(expected,result)
+    
+    def test_other_type(self):
+        with self.assertRaises(TypeError):
+            list_podium(self.df_badType,type = '1', variable = 'discipline', top = 5)
+    
+    @patch('sys.stdout', new_callable=StringIO)
+    def test_good_type(self, mock_stdout):
+        top = 3
+        type = '1'
+        vari = 'medal_type'
+        excpected_outpout = "Place 1 Bronze Medal with 385 medals\nPlace 2 Silver Medal with 330 medals\nPlace 3 Gold Medal with 329 medals"
+        out = list_podium(self.df_correct, type, vari, top)
+        self.assertEqual(excpected_outpout,out)
+
+if __name__ == "__main__" :
+    unittest.main()
