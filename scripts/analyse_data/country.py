@@ -67,7 +67,3 @@ def podium_country(df: pd.DataFrame):
     list_podium(df, choice, 'country', 3)
     result = list_podium(df, choice, 'name', top=3)
     return "\n".join(result)
-  
-
-a = count_country_discipline(clean_data())
-print(a)
