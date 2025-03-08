@@ -82,24 +82,25 @@ class TestCountryDiscipline(unittest.TestCase):
 
     def test_empty_dataframe_p(self):
         expected = "This dataframe is empty"
-        result = podium_country(self.df_incorrect)
+        result = count_country_discipline(self.df_incorrect)
         self.assertEqual(expected,result)
     
     def test_other_type_p(self):
         with self.assertRaises(TypeError):
-            podium_country(self.df_badType)
+            count_country_discipline(self.df_badType)
     
     @patch('builtins.input', side_effect=['France','Judo','1'])
-    def test_podium_output_r2(self, mock_input):
+    @patch('sys.stdout', new_callable=StringIO)
+    def test_podium_output_r2(self, mock_input, mock_stdout):
         expected_output = "France won 600 medal(s) in Judo"
-        result = podium_country(self.df_correct)
+        result = count_country_discipline(self.df_correct)
         self.assertEqual(result.strip(), expected_output.strip())
         #okay that is working but it is 10 not 600 of course
     
     @patch('builtins.input', side_effect=['Mongolia','Canoe Slalom'])
     def test_podium_output_r1(self, mock_input):
         expected_output = "The country did not win any medals in this discipline"
-        result = podium_country(self.df_correct)
+        result = count_country_discipline(self.df_correct)
         self.assertEqual(result, expected_output)
 
 

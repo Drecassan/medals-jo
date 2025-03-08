@@ -48,7 +48,8 @@ def count_country_discipline(df: pd.DataFrame):
     choice = print_menu(["Total","By medal type"])
     if choice == "1": #total
      total= count_rows(country_discipline_data)
-     return(f'{user_country} won {total} medal(s) in {user_discipline}')
+     result = f'{user_country} won {total} medal(s) in {user_discipline}'
+     return result
     
     else : #by medal type
       medals=count_medal_type(country_discipline_data)
@@ -68,3 +69,5 @@ def podium_country(df: pd.DataFrame):
     return "\n".join(result)
   
 
+a = count_country_discipline(clean_data())
+print(a)
