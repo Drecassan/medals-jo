@@ -9,8 +9,8 @@ import unittest
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from manipulation_data.count import count_medal_type, count_rows
-from manipulation_data.clean import clean_data
+from scripts.manipulation_data.count import count_medal_type, count_rows
+from scripts.manipulation_data.clean import clean_data
 
 df_jeu = clean_data()
 

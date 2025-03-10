@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from interface.menu import print_menu
+from scripts.interface.menu import print_menu
 
 
 class Test_print_menu(unittest.TestCase):

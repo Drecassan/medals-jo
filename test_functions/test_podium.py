@@ -7,8 +7,8 @@ from io import StringIO
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from analyse_data.podium import list_podium
-from manipulation_data.clean import clean_data
+from scripts.analyse_data.podium import list_podium
+from scripts.manipulation_data.clean import clean_data
 
 class TestListPodium(unittest.TestCase):
 
