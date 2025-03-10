@@ -24,7 +24,7 @@ def list_podium(df: pd.DataFrame, type: str, variable: str, top:int):
                                   ascending=[False, False, False]).reset_index()
             for i in range(top):
                 result.append(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"Gold Medal"]} gold medals, {order.loc[i,"Silver Medal"]} silver medals and {order.loc[i,"Bronze Medal"]} bronze medals')
-    return "\n".join(result)
+    return result
 
 a = list_podium(clean_data(), "1", 'medal_type', 3)
 print(a)

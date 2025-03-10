@@ -54,8 +54,7 @@ def count_country_discipline(df: pd.DataFrame):
     else : #by medal type
       medals=count_medal_type(country_discipline_data)
       result = (f'{user_country} earned {medals[0]} gold medal(s) in {user_discipline}\n{user_country} earned {medals[0]} silver medal(s) in {user_discipline}\n{user_country} earned {medals[0]} bronze medal(s) in {user_discipline}')
-      return "\n".join(result)
-
+      return result
 
 def podium_country(df: pd.DataFrame):
   if not isinstance(df, pd.DataFrame):
@@ -66,4 +65,4 @@ def podium_country(df: pd.DataFrame):
     choice = print_menu(["Total","By medal type"])
     list_podium(df, choice, 'country', 3)
     result = list_podium(df, choice, 'name', top=3)
-    return "\n".join(result)
+    return result
