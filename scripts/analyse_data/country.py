@@ -66,4 +66,4 @@ def podium_country(df: pd.DataFrame):
     choice = print_menu(["Total","By medal type"])
     list_podium(df, choice, 'country', 3)
     result = list_podium(df, choice, 'name', top=3)
-    return "\n".join(result)
+    return result

@@ -23,4 +23,3 @@ def print_menu(option : list[str]):
     return("All the best")
   else:
     return(choice)
-
