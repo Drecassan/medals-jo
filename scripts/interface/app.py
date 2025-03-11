@@ -10,7 +10,7 @@ from interface.menu import print_menu
 from manipulation_data.search import search, cut_data
 from analyse_data.country import podium_country, count_country, count_country_discipline
 from analyse_data.athlete import podium_athlete, count_athlete
-from interface.welcom import write_welcom
+from interface.welcome import write_welcome
 from manipulation_data.clean import clean_data
 
 
@@ -19,7 +19,7 @@ df=clean_data()
 
 #Menu 
 def app() -> None:
-  write_welcom() 
+  write_welcome() 
   
   choice = print_menu(["Statistics by Country", "Statistics by Athlete", "Statistics by gender"])
     
