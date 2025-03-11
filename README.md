@@ -43,18 +43,18 @@ The repository is organized as follows :
     • `welcom` : welcom message  
 
   - *manipulation_data*, manipulation functions :  
-    •`search.py` : search into the database   
+    • `search.py` : search into the database   
     • `clean.py`: clean the database  
     • `count.py`: count the rows of a subset  
     
   - `main.py`, main script   
 
 • __test_functions__ :  repertory of the function tests :  
-  -     `test_athlete.py`  
-  -     `test_count.py`   
-  -     `test_country.py`  
-  -     `test_menu.py`   
-  -     `tests.py`  
+    • `test_athlete.py`  
+    • `test_count.py`   
+    • `test_country.py`  
+    • `test_menu.py`   
+    • `tests.py`  
 
 • `Rapport.odt`, report of the project  
 
