@@ -30,44 +30,36 @@ All the categories and values are in english in this data base.
 
 
 ## Repository Structure 
-The reposutory is organized as follows :    
+The repository is organized as follows :    
 • __scripts__ : repertory of the functions :     
   - *analyse_data*, analysis functions  
     • `athlete.py` : functions of the node Athlete  
     • `country.py` : functions of the node Country  
     • `podium.py` : function podium  
-    - *pycache* :  
-      •`athlete.cpython-311.pyc`  
-      •`country.cpython-311.pyc`  
-      •`podium.cpython-311.pyc` 
+
   - *interface*, interface functions :      
     • `app.py` : main function  
     • `menu.py`: create menus  
     • `welcom` : welcom message  
-    - *pycache* :  
-      •`menu.cpython-311.pyc`  
-      •`welcom.cpython-311.pyc`
+
   - *manipulation_data*, manipulation functions :  
     •`search.py` : search into the database   
     • `clean.py`: clean the database  
     • `count.py`: count the rows of a subset  
-    - *pycache* :  
-      •`clean.cpython-311.pyc`  
-      •`count.cpython-311.pyc`  
-      •`search.cpython-311.pyc`
-  - *test_functions*, repertory of the function tests :  
-    • `test_athlete.py`  
-    • `test_count.py`   
-    • `test_country.py`  
-    • `test_menu.py`   
-    • `tests.py`   
-    •`search.cpython-311.pyc`
-  
-  - `main.py`, main script
+    
+  - `main.py`, main script   
+
+• __test_functions__ :  repertory of the function tests :  
+    •`test_athlete.py`  
+    •`test_count.py`   
+    •`test_country.py`  
+    •`test_menu.py`   
+    •`tests.py`  
 
 • `Rapport.odt`, report of the project  
 
 • `demo.exe`, demonstration of the algorithm 
+
 
 ## Usage
 ### Operation
