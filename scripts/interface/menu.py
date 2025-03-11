@@ -20,6 +20,6 @@ def print_menu(option : list[str]):
   if k>=15 :
     return("Too many errors")
   elif choice == "#":
-    return("All the best")
+    exit("All the best")
   else:
     return(choice)
