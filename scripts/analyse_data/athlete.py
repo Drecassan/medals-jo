@@ -53,5 +53,5 @@ def podium_athlete(data: pd.DataFrame):
     else:
       choice = print_menu(["Total","By medal type"])
       result = list_podium(data, choice, 'name', top)
-      return result
+      return "\n".join(result)
   
