@@ -49,7 +49,7 @@ def podium_athlete(data: pd.DataFrame):
             top = 0  # Gère le cas où l'utilisateur entre autre chose qu'un entier
         k += 1
     if k==15:
-      return("Too many errors")
+      exit("Too many errors")
     else:
       choice = print_menu(["Total","By medal type"])
       result = list_podium(data, choice, 'name', top)
