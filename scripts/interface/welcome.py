@@ -5,3 +5,4 @@ def write_welcome()-> None:
   print(" Whether you want to spot dominant nations, uncover some interesting statistics, or relive the highlight of the 2024 Olympics, our tool has you covered.)")
   print()
   print("Immerge yourself in the data and enjoy !")
+  print()
