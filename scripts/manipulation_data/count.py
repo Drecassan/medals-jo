@@ -18,7 +18,9 @@ def count_rows(data: pd.DataFrame)-> int:
   """
     Counts the total number of medals earned from a given DataFrame.
     Parameters:
-        df (pd.DataFrame): A DataFrame containing medal information, ideally a subset.
+        data (pd.DataFrame): A DataFrame containing medal information, ideally a subset.
+    Features:
+      - Handles errors
     Returns:
         int: The total number of medals.
   """
