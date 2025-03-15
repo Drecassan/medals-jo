@@ -49,16 +49,28 @@ The repository is organized as follows :
     
   - `main.py`, main script   
 
-• __test_functions__ :  repertory of the function tests :  
- - `test_athlete.py`  
- - `test_count.py`   
- - `test_country.py`  
- - `test_menu.py`   
+• __tests__ :  repertory of the function tests :  
+  - *test_analyse_data*, analysis functions  
+    • `test_athlete.py` : functions of the node Athlete  
+    • `test_country.py` : functions of the node Country  
+    • `test_podium.py` : function podium  
+
+  - *test_interface*, interface functions :      
+    • `test_app.py` : main function  
+    • `test_menu.py`: create menus  
+    • `test_welcome` : welcom message  
+
+  - *test_manipulation_data*, manipulation functions :  
+    • `test_search.py` : search into the database   
+    • `test_load.py`: clean the database  
+    • `test_count.py`: count the rows of a subset   
  - `tests.py`  
 
 • `Rapport.odt`, report of the project  
 
 • `demo.exe`, demonstration of the algorithm 
+
+• `.gitignore
 
 
 ## Usage
