@@ -1,4 +1,5 @@
 import pandas as pd
+from unidecode import unidecode
 
 def search(df: pd.DataFrame, variable: str) -> tuple[pd.Dataframe, str]:
   """ 
@@ -20,6 +21,7 @@ def search(df: pd.DataFrame, variable: str) -> tuple[pd.Dataframe, str]:
     #Ask the User to choose a value  
         print(df[variable].unique())
         user_choice = input(f"Choose a {variable} :" )
+        user_choice=unidecode(user_choice.strip().lower()) #no case sensitive
     # filter the variables by the input of the user
         choice_data = cut_data(df,variable, user_choice)
         if df[df[variable] == user_choice].empty :
