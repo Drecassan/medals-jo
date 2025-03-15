@@ -68,9 +68,7 @@ The repository is organized as follows :
 
 • `Rapport.odt`, report of the project  
 
-• `demo.exe`, demonstration of the algorithm 
-
-• `.gitignore
+• `.gitignore`
 
 
 ## Usage
