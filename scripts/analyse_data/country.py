@@ -14,11 +14,19 @@ from manipulation_data.load import load_data
 
 
 def count_country(df: pd.DataFrame) -> str:
-  """count the number of medals earned by a country 
-  takes a dataframe as an argument
-  dissociates the count of all the medals and the count by medal type
-  and return the result as a string
-  deals with errors"""
+  """
+  Counts the number of medals earned by a country, or the count of 
+  each medal type (gold, silver, bronze).
+  Parameters :
+    data (pd.DataFrame): the input dataframe
+  Features :
+    - Handles errors
+    - Can count the total of the medals or 
+      differentiates between gold, silver and bronze medals
+  Returns :
+    str: A formatted string showing the total number of medals or the count 
+        of each medal type
+  """
   
   if not isinstance(df, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
@@ -39,11 +47,19 @@ def count_country(df: pd.DataFrame) -> str:
 
 
 def count_country_discipline(df: pd.DataFrame) -> str:
-  """count the number of medals earned by a country in a specfic discipline
-  takes a dataframe as an argument
-  dissociates the count of all the medals and the count by medal type
-  and return the result as a string
-  deals with errors"""
+  """
+  Counts the number of medals earned by a country in a chosen discipline, or 
+  the count of each medal type (gold, silver, bronze).
+  Parameters :
+    data (pd.DataFrame): the input dataframe
+  Features :
+    - Handles errors
+    - Can count the total of the medals or 
+      differentiates between gold, silver and bronze medals
+  Returns :
+    str: A formatted string showing the total number of medals or the count 
+        of each medal type
+  """
   
   if not isinstance(df, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
@@ -70,11 +86,15 @@ def count_country_discipline(df: pd.DataFrame) -> str:
 
 
 def podium_country(df: pd.DataFrame) -> str :
-  """make a podium of country based on the number of medals earned 
-  takes a dataframe as an argument
-  dissociates the count of all the medals and the count by medal type
-  and return the result as a string
-  deals with errors
+  """
+  Makes a podium of countries based on the number of medals earned 
+  Parameters :
+    data (pd.dataFrame) : the input dataframe
+  Features:
+    - dissociates the count of all the medals and the count by medal type
+    - Handles errors  
+  Returns :
+    result as a formatted string
   """
   if not isinstance(df, pd.DataFrame):
     raise TypeError("L'entrée doit être un DataFrame")
