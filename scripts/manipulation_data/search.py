@@ -1,15 +1,21 @@
 import pandas as pd
 
-def search(df: pd.DataFrame, variable: str) -> pd.Dataframe, str:
-  """ search a value in a given variable
-  takes a dataframe and a column name as arguments
-  asks the user to chose a value and make a subset with it
-  return a subset of the dataframe with the value searched and the value 
-  chose by the user
-  deals with the errors
+def search(df: pd.DataFrame, variable: str) -> tuple[pd.Dataframe, str]:
+  """ 
+  Searches for a value in a given columns and returns a filtered subset of 
+  the Dataframe
+  Parameters :
+    df (pd.DataFrame) : The unput DataFrame
+    variable (str) : The column name inn wich to search for a value
+  Features :
+    Handles errors
+  Returns :
+    tuple[pd.DataFrame, str]: 
+      - A subset of the Dataframe filtered by the chose value
+      - The value chosen by the user 
   """
     k=0
-    user_choice = "blah blah" #condition to enter the loop
+    user_choice = None #condition to enter the loop
     while (df[df[variable] == user_choice].empty) and (k<15) :
     #Ask the User to choose a value  
         print(df[variable].unique())
@@ -24,9 +30,18 @@ def search(df: pd.DataFrame, variable: str) -> pd.Dataframe, str:
     return(choice_data,user_choice)
   
 def cut_data(df: pd.DataFrame, variable:str, user_choice:str) ->dataframe:
-  """ cut the dataframe in a subset according to the given variable and userchoice
-  takes a dataframe, a column name and a value as arguments
-  return a subset of the dataframe
+  """ 
+  Cuts the dataframe in a subset based on a given variable and user choice.
+  Parameters :
+    df (pd.DataFrame): the input DataFrame
+    variable (str) : the column name the filter by.
+    user_choice (str) :the value to filter for in the specified column.
+  Features :
+    Handles errors
+  Returns :
+    choice_data (pd.DataFrame) : A subset of the original DataFrame containing 
+                                only the rows where the specified column matches
+                                the given value. 
   """
   choice_data = df[df[variable] == user_choice]
   return(choice_data)
