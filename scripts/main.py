@@ -1,4 +1,6 @@
-
+####
+#Script permettant de lancer le programme 
+####
 import sys
 import os
 

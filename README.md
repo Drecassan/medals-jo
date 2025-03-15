@@ -50,11 +50,11 @@ The repository is organized as follows :
   - `main.py`, main script   
 
 • __test_functions__ :  repertory of the function tests :  
-    • `test_athlete.py`  
-    • `test_count.py`   
-    • `test_country.py`  
-    • `test_menu.py`   
-    • `tests.py`  
+ - `test_athlete.py`  
+ - `test_count.py`   
+ - `test_country.py`  
+ - `test_menu.py`   
+ - `tests.py`  
 
 • `Rapport.odt`, report of the project  
 
