@@ -7,9 +7,17 @@
 ############################################ 
 
 def print_menu(option : list[str]) -> str :
-  """print a choice menu.
-  takes a list of options (str) as an argument and returns an int (the choice) as s string.
-  if the user makes too many errors or chooses to exit, the function quits the app"""
+  """
+  Prints a choice menu with a list of options and returns the user's selection 
+  as a string.
+  Parameters :
+    options (list[str]) : A list of options (strings) from which the user can choose.
+  Features :
+    - The user can quit by entering "#" (exits the app).
+    - If the user makes too many invalid attempts (15), the app exits.
+  Returns :
+    str: The user's selected option as a string (the corresponding number or "#").
+  """
   
   list = [f"{i}" for i in range(1,len(option)+1)]+['#']
   k=0
