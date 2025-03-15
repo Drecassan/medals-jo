@@ -1,6 +1,6 @@
 import pandas as pd
 
-def clean_data() -> pd.Dataframe :
+def load_data() -> pd.Dataframe :
   """ Load CSV file from data, rename columns and return dataframe """
   #url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
   df = pd.read_csv(data/Paris2024.csv, delimiter=';')
