@@ -18,11 +18,19 @@ from analyse_data.podium import list_podium
 import pandas as pd
 
 def count_athlete(data: pd.DataFrame) -> str:
-  """count the number of medals earned by an athlete 
-  takes a dataframe as an argument
-  dissociates the count of all the medals and the count by medal type
-  and return the result as a string
-  deals with errors"""
+  """
+  Counts the number of medals earned by an athlete, or the count of 
+  each medal type (gold, silver, bronze).
+  Parameters :
+    data (pd.DataFrame): the input dataframe
+  Features :
+    - Handles errors
+    - Can count the total of the medals or 
+      differentiates between gold, silver and bronze medals
+  Returns :
+    str: A formatted string showing the total number of medals or the count 
+        of each medal type
+  """
 
   if not isinstance(data, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
@@ -41,11 +49,15 @@ def count_athlete(data: pd.DataFrame) -> str:
     
 
 def podium_athlete(data: pd.DataFrame)-> str :
-  """make a podium of athlete based on the number of medals earned 
-  takes a dataframe as an argument
-  dissociates the count of all the medals and the count by medal type
-  and return the result as a string
-  deals with errors
+  """
+  Makes a podium of athletes based on the number of medals earned 
+  Parameters :
+    data (pd.dataFrame) : the input dataframe
+  Features:
+    - dissociates the count of all the medals and the count by medal type
+    - Handles errors  
+  Returns :
+    result as a formatted string
   """
   if not isinstance(data, pd.DataFrame):
     raise TypeError("L'entrée doit être un DataFrame")
