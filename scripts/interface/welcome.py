@@ -1,5 +1,5 @@
 def write_welcome()-> None:
-  """ print a welcome message"""
+  """ Print a welcome message"""
   print("Welcome !")
   print("We are delighted to have you here! Our algorithm enable you to make quick analyses of the medals from the 2024 Olympic Games.")
   print("Explore the performances of countries and athletes in this year’s edition of the Games.")
