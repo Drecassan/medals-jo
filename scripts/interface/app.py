@@ -17,9 +17,26 @@ from manipulation_data.load import load_data
 df=load_data()
 
 def app() -> None:
-  """ Main function of the app """
+  """ 
+  Main function of the application that serves as the user interface 
+    for selecting statistics.
+  This function displays a menu interface where users can select 
+    various statistics related to the dataset, such as statistics by country, 
+    athlete, or gender.
+  Features :
+    Handles errors
+  Workflow:
+    - Displays the main menu with options for Statistics by Country, Athlete, 
+      or Gender.
+    - Based on the user's choice, additional sub-menus are displayed 
+      to allow further filtering.
+    - The user can continue or quit the program at any moment.
+    - After each statistic, the user is asked whether they want to continue or 
+      quit the application.
+  """
   
-  choice = print_menu(["Statistics by Country", "Statistics by Athlete", "Statistics by gender"])
+  choice = print_menu(["Statistics by Country", "Statistics by Athlete", 
+                        "Statistics by gender"])
     
   if choice == "3" : #Statistics by Gender
     choice1 = print_menu(["Men","Women"])
