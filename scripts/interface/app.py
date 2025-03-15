@@ -10,7 +10,7 @@ from interface.menu import print_menu
 from manipulation_data.search import search, cut_data
 from analyse_data.country import podium_country, count_country, count_country_discipline
 from analyse_data.athlete import podium_athlete, count_athlete
-from manipulation_data.clean import clean_data
+from manipulation_data.load import load_data
 
 
 
