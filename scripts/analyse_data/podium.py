@@ -7,11 +7,17 @@ from manipulation_data.load import load_data
 
 
 def list_podium(df: pd.DataFrame, type: str, variable: str, top:int) ->str:
-   """make a podium for a given variable based on the number of medals earned 
-  takes a dataframe, the column name and the number of lines as arguments
-  dissociates the count of all the medals and the count by medal type
-  and return the result as a string
-  deals with errors
+  """
+  Makes a podium for a given variable based on the number of medals earned.
+  Parameters:
+    df (pd.dataframe) : The dataframe containing medal information
+    variable (str) : the name of the column to rank entities by 
+    top (int) : the number of lines to display
+  Features:
+    - dissociates the count of all the medals and the count by medal type
+    - Handles errors
+  Returns :
+    result as a formatted string
   """
     if not isinstance(df, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
