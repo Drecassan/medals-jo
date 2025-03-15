@@ -14,10 +14,10 @@ from manipulation_data.load import load_data
 
 
 
-df=clean_data()
+df=load_data()
 
-#Menu 
 def app() -> None:
+  """ Main function of the app """
   
   choice = print_menu(["Statistics by Country", "Statistics by Athlete", "Statistics by gender"])
     
