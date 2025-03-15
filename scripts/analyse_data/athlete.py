@@ -9,7 +9,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from interface.menu import print_menu
 
 from manipulation_data.search import search
-from manipulation_data.clean import clean_data
+from manipulation_data.load import load_data
 from manipulation_data.count import count_rows, count_medal_type
 from analyse_data.podium import list_podium
 
