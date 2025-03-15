@@ -10,10 +10,16 @@ from manipulation_data.search import search
 from manipulation_data.count import count_rows, count_medal_type
 from analyse_data.podium import list_podium
 
-from manipulation_data.clean import clean_data
+from manipulation_data.load import load_data
 
 
-def count_country(df: pd.DataFrame) :
+def count_country(df: pd.DataFrame) -> str:
+  """count the number of medals earned by a country 
+  takes a dataframe as an argument
+  dissociates the count of all the medals and the count by medal type
+  and return the result as a string
+  deals with errors"""
+  
   if not isinstance(df, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
   elif df.empty:
@@ -32,7 +38,13 @@ def count_country(df: pd.DataFrame) :
   
 
 
-def count_country_discipline(df: pd.DataFrame):
+def count_country_discipline(df: pd.DataFrame) -> str:
+  """count the number of medals earned by a country in a specfic discipline
+  takes a dataframe as an argument
+  dissociates the count of all the medals and the count by medal type
+  and return the result as a string
+  deals with errors"""
+  
   if not isinstance(df, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
   elif df.empty:
@@ -57,7 +69,13 @@ def count_country_discipline(df: pd.DataFrame):
       return "\n".join(result)
 
 
-def podium_country(df: pd.DataFrame):
+def podium_country(df: pd.DataFrame) -> str :
+  """make a podium of country based on the number of medals earned 
+  takes a dataframe as an argument
+  dissociates the count of all the medals and the count by medal type
+  and return the result as a string
+  deals with errors
+  """
   if not isinstance(df, pd.DataFrame):
     raise TypeError("L'entrée doit être un DataFrame")
   elif df.empty:
