@@ -1,5 +1,9 @@
 def write_welcome()-> None:
-  """ Print a welcome message"""
+  """ 
+  Prints a welcome message introducing the application.
+  This function displays a friendly and informative welcome message, explaining 
+  the purpose of the app. 
+  """
   print("Welcome !")
   print("We are delighted to have you here! Our algorithm enable you to make quick analyses of the medals from the 2024 Olympic Games.")
   print("Explore the performances of countries and athletes in this year’s edition of the Games.")
