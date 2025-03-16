@@ -25,15 +25,15 @@ def list_podium(df: pd.DataFrame, type: str, variable: str, top:int) ->str:
         return("This dataframe is empty")
     else:
         pivot = df.pivot_table(index=variable, columns='medal_type', aggfunc='size', fill_value=0)
-        pivot['total']=pivot['Gold Medal'] + pivot['Silver Medal'] + pivot['Bronze Medal']
+        pivot['total']=pivot['gold medal'] + pivot['silver medal'] + pivot['bronze medal']
         result = []
         if type == "1":
             order = pivot.sort_values(by=['total'], ascending=[False]).reset_index()
             for i in range(top):
                 result.append(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"total"]} medals')
         else:
-            order = pivot.sort_values(by=["Gold Medal", "Silver Medal", "Bronze Medal"], 
+            order = pivot.sort_values(by=["gold medal", "silver medal", "bronze medal"], 
                                   ascending=[False, False, False]).reset_index()
             for i in range(top):
-                result.append(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"Gold Medal"]} gold medals, {order.loc[i,"Silver Medal"]} silver medals and {order.loc[i,"Bronze Medal"]} bronze medals')
+                result.append(f'Place {i+1} {order.loc[i,variable]} with {order.loc[i,"gold medal"]} gold medals, {order.loc[i,"silver medal"]} silver medals and {order.loc[i,"bronze medal"]} bronze medals')
     return "\n".join(result)
