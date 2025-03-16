@@ -34,41 +34,32 @@ def app() -> None:
     - After each statistic, the user is asked whether they want to continue or 
       quit the application.
   """
-  
-  choice = print_menu(["Statistics by Country", "Statistics by Athlete", 
-                        "Statistics by gender", "General statistics"])
-    
-  if choice == "3" : #Statistics by Gender
-    choice1 = print_menu(["Men","Women"])
-    if choice1 == 1: #Men
-      df2=cut_data(df, 'gender', 'M')
+  gender = print_menu(["Statistics by Gender","No Disctinction"])
+  if gender == "1" : #Statistics by Gender
+    g = print_menu(["Men","Women"])
+    if g == 1: #Men
+      df=cut_data(df, 'gender', 'M')
     else :
-      df2=cut_data(df, 'gender','W')
+      df=cut_data(df, 'gender','W')
       
-    choice2 = print_menu(["Number of medals","Medals count podium"])
-    if choice2 == "1" : #Number of medal
-      choice3 = print_menu(["Just by Gender","by Discipline"])
-      if choice3 == "1" :
-        print(count_country(df2))
-      else : #by Discipline
-        print(count_country_discipline(df2))
-    else : #Podium
-      print(podium_country(df2))
+  choice = print_menu(["Statistics by Country", "Statistics by Athlete", 
+                         "General statistics"])
   
-  else : 
+  
+    
+  if choice == "1" : #Statistics by Country
     choice1 = print_menu(["Number of medals","Medals count podium"])
     
-    if choice == "1" : #Statistics by Country
-      if choice1 == "1": #Number of medals
-        choice2 = print_menu(["Just by Country","by Discipline"])
-        if choice2 == "1" :
-          print(count_country(df))
-        else : #by Discipline
-          print(count_country_discipline(df))
-      else : #Podium
-        print(podium_country(df))
+    if choice1 == "1": #Number of medals
+      choice2 = print_menu(["Just by Country","by Discipline"])
+      if choice2 == "1" :
+        print(count_country(df))
+      else : #by Discipline
+        print(count_country_discipline(df))
+    else : #Podium
+      print(podium_country(df))
     
-  if choice == "4" : #General statistics
+  if choice == "3" : #General statistics
     choice1 = print_menu(["Average number of medals won","Medals by continent"])
     if choice1 == "1":
       choice2 = print_menu(["Total","By contninent"])
@@ -76,10 +67,11 @@ def app() -> None:
         print(calculate_avg_tot(df))
       else :
         print(calculate_avg_cont(df))
-      else :
-        print(show_graph_cont(df))
+    else :
+      print(show_graph_cont(df))
         
   else : #Statistics by athlete
+      choice1 = print_menu(["Number of medals","Medals count podium"])
       if choice1 == "1" : #Number of medals
         print(count_athlete(df))
       else : #Podium
