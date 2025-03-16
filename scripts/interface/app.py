@@ -36,7 +36,7 @@ def app() -> None:
   """
   
   choice = print_menu(["Statistics by Country", "Statistics by Athlete", 
-                        "Statistics by gender"])
+                        "Statistics by gender", "General statistics"])
     
   if choice == "3" : #Statistics by Gender
     choice1 = print_menu(["Men","Women"])
@@ -67,18 +67,29 @@ def app() -> None:
           print(count_country_discipline(df))
       else : #Podium
         print(podium_country(df))
+    
+  if choice == "4" : #General statistics
+    choice1 = print_menu(["Average number of medals won","Medals by continent"])
+    if choice1 == "1":
+      choice2 = print_menu(["Total","By contninent"])
+      if choice2 = "1":
+        print(calculate_avg_tot(df))
+      else :
+        print(calculate_avg_cont(df))
+      else :
+        print(show_graph_cont(df))
         
-    else : #Statistics by athlete
+  else : #Statistics by athlete
       if choice1 == "1" : #Number of medals
         print(count_athlete(df))
       else : #Podium
         print(podium_athlete(df))
     
-    #end of the program
-    b = input("Quit(1) or continue(2) ? :")
-    while b !="1" and b!="2" and k<15:
-        b = input("Quit(1) or continue(2) ? :")
-        k=k+1
-    if b=="2":
-      app()
+  #end of the program
+  b = input("Quit(1) or continue(2) ? :")
+  while b !="1" and b!="2" and k<15:
+      b = input("Quit(1) or continue(2) ? :")
+      k=k+1
+  if b=="2":
+    app()
   print("All the best")
