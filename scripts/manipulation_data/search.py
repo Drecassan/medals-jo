@@ -39,12 +39,16 @@ def cut_data(df: pd.DataFrame, variable:str, user_choice:str) ->dataframe:
     variable (str) : the column name the filter by.
     user_choice (str) :the value to filter for in the specified column.
   Features :
-    Handles errors
+    - Handles errors
+    - Takes charge of lists and strings
   Returns :
     choice_data (pd.DataFrame) : A subset of the original DataFrame containing 
                                 only the rows where the specified column matches
                                 the given value. 
   """
-  choice_data = df[df[variable] == user_choice]
+  if isinstance(user_choice, str) :
+    choice_data = df[df[variable] == user_choice]
+  elif isinstance(user_choice, list):
+    choice_data = df[df[variable].isin(user_choice)]
   return(choice_data)
   
