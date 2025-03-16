@@ -72,7 +72,7 @@ def app() -> None:
     choice1 = print_menu(["Average number of medals won","Medals by continent"])
     if choice1 == "1":
       choice2 = print_menu(["Total","By contninent"])
-      if choice2 = "1":
+      if choice2 == "1":
         print(calculate_avg_tot(df))
       else :
         print(calculate_avg_cont(df))
