@@ -1,0 +1,123 @@
+import pandas as pd
+import sys
+import os
+import matplotlib.pyplot as plt
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from interface.menu import print_menu
+from manipulation_data.search import search, cut_data
+from manipulation_data.load import load_data
+from manipulation_data.count import count_rows, count_medal_type
+from analyse_data.podium import list_podium
+from mannipulation_data.constants import EUROPE, ASIA, OCEANIA, REFUGEE, AFRICA, AMERICA, INDEPENDENT
+
+
+def calculate_avg_tot(data : pd.DataFrame, choice='ask' : str) -> str:
+  """
+  Calculates the average number of medals earned by countries with the option to 
+  differentiate between medal types (gold, silver, bronze).
+  Parameters :
+    data (pd.DataFrame): the input dataframe
+    choice (str) : a parameter that determines the type of calculation (requested
+                  if not specified)
+  Features :
+    - Handles errors
+    - Can calculate with the total of the medals or 
+      differentiates between gold, silver and bronze medals
+  Returns :
+    str: A formatted string showing the average number of medals or the average 
+        of each medal type
+  """
+  if choice == 'ask':
+    choice = print_menu(["Total","By medal type"])
+    
+  if choice == "1":
+    agg = data.groupby('country').size().reset_index(name='medals')
+    result = agg['medals'].mean()
+    return(f' On average, countries earned {result} medals')
+  else :
+    pivot = df.pivot_table(index='country', columns='medal_type', aggfunc='size', fill_value=0)
+    gold = pivot['gold'].mean()
+    silver = pivot['silver'].mean()
+    bronze = pivot['bronze'].mean()
+    return(f' On average, countries earned {gold} gold medals, {silver} silver medals and {bronze} bronze medals')
+
+def calculate_avg_cont(data : pd.DataFrame) -> str:
+  """
+  Calculates the average number of medals earned by continent with the option to 
+  differentiate between medal types (gold, silver, bronze).
+  Parameters :
+    data (pd.DataFrame): the input dataframe
+  Features :
+    - Handles errors
+    - Can calculate with the total of the medals or 
+      differentiates between gold, silver and bronze medals
+  Returns :
+    str: A formatted string showing the average number of medals or the average 
+        of each medal type
+  """
+  choice = print_menu(["Total","By medal type"])
+  eu = cut_data(data, 'country', EUROPE)
+  result_eu = calculate_avg_tot(eu, choice)
+  
+  asi = cut_data(data, 'country', ASIA)
+  result_as = calculate_avg_tot(asia, choice)
+  
+  am = cut_data(data, 'country', AMERICA)
+  result_am = calculate_avg_tot(am, choice)
+  
+  oc = cut_data(data, 'country', OCEANIA)
+  result_oc = calculate_avg_tot(oc, choice)
+  
+  ref = cut_data(data, 'country', REFUGEE)
+  result_ref = calculate_avg_tot(ref, choice)
+  
+  ind = cut_data(data, 'country', INDEPENDENT)
+  result_ind = calculate_avg_tot(ind, choice)
+  
+  africa = cut_data(data, 'country', AFRICA)
+  result_af = calculate_avg_tot(af, choice)
+  
+  result = (f'In Europe \n {result_eu} \n'
+            f'In Asia \n {result_as} \n'
+            f'In America \n {result_am}\n'
+            f'In Oceania \n {result_oc} \n'
+            f'In Africa \n {result_af}\n'
+            f'For the Refugees\n {result_ref}\n'
+            f'For the independents\n {result_ind}')
+
+def show_graph_cont(data : pd.DataFrame) -> None:
+  """
+  Shows the number of medals earned by continent with the option to 
+  differentiate between medal types (gold, silver, bronze) as a chart.
+  Parameters :
+    data (pd.DataFrame): the input dataframe
+  Features :
+    - Handles errors
+    - Can show the total of the medals or 
+      differentiates between gold, silver and bronze medals
+  """
+  
+  data['cont']=data['country'].apply(lambda x: 'europe' if x in (EUROPE) else 
+                                     ('america' if x in (AMERICA) else
+                                     ('asia' if x in (ASIA) else
+                                     ('africa' if x in (AFRICA) else
+                                     ('oceania' if x in (OCEANIA) else
+                                     ('refugee' if x in (REFUGEE) else 'independent'))))))
+  
+  choice = print_menu(["Total","By medal type"])
+  if choice =="1":
+    agg = data.groupby('cont').size().reset_index(name='medals')
+    plt.pie(agg['medals'], labels=agg['cont'])
+    plt.title("Medals earned by continent")
+    plt.show()
+  else :
+    pivot = df.pivot_table(index='cont', columns='medal_type', aggfunc='size', fill_value=0)
+    plt.pie(pivot['gold medal'], labels=pivot['cont'])
+    plt.title("Gold medals earned by continent")
+    plt.pie(pivot['silver medal'], labels=pivot['cont'])
+    plt.title("Silver medals earned by continent")
+    plt.pie(pivot['bronze medal'], labels=pivot['cont'])
+    plt.title("Bronze medals earned by continent")
+    plt.show()
