@@ -12,7 +12,7 @@ from manipulation_data.count import count_rows, count_medal_type
 from analyse_data.podium import list_podium
 from manipulation_data.constants import EUROPE, ASIA, OCEANIA, REFUGEE, AFRICA, AMERICA, INDEPENDENT
 
-def calculate_avg_tot(data : pd.DataFrame, choice='ask') -> str:
+def calculate_avg_tot(df : pd.DataFrame, choice='ask') -> str:
   """
   Calculates the average number of medals earned by countries with the option to 
   differentiate between medal types (gold, silver, bronze).
@@ -28,19 +28,25 @@ def calculate_avg_tot(data : pd.DataFrame, choice='ask') -> str:
     str: A formatted string showing the average number of medals or the average 
         of each medal type
   """
-  if choice == 'ask':
-    choice = print_menu(["Total","By medal type"])
+  if not isinstance(df, pd.DataFrame):
+        raise TypeError("L'entrée doit être un DataFrame")
+  elif df.empty:
+        return("This dataframe is empty")
+  else:
+
+    if choice == 'ask':
+     choice = print_menu(["Total","By medal type"])
     
-  if choice == "1":
-    agg = data.groupby('country').size().reset_index(name='medals')
-    result = round(agg['medals'].mean())
-    return(f' On average, countries earned {result} medals')
-  else :
-    pivot = df.pivot_table(index='country', columns='medal_type', aggfunc='size', fill_value=0)
-    gold = round(pivot['gold'].mean())
-    silver = round(pivot['silver'].mean())
-    bronze = round(pivot['bronze'].mean())
-    return(f' On average, countries earned {gold} gold medals, {silver} silver medals and {bronze} bronze medals')
+    if choice == "1":
+      agg = df.groupby('country').size().reset_index(name='medals')
+      result = round(agg['medals'].mean())
+      return(f' On average, countries earned {result} medals')
+    else :
+      pivot = df.pivot_table(index='country', columns='medal_type', aggfunc='size', fill_value=0)
+      gold = round(pivot['gold'].mean())
+      silver = round(pivot['silver'].mean())
+      bronze = round(pivot['bronze'].mean())
+      return(f' On average, countries earned {gold} gold medals, {silver} silver medals and {bronze} bronze medals')
 
 def calculate_avg_cont(data : pd.DataFrame) -> str:
   """

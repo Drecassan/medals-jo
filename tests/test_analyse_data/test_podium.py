@@ -14,7 +14,7 @@ class TestListPodium(unittest.TestCase):
 
 
     def setUp(self):
-        self.df_correct = clean_data()
+        self.df_correct = load_data()
         self.df_badType = ["This is a list or string"]
         self.df_empty = pd.DataFrame()
     
@@ -32,7 +32,7 @@ class TestListPodium(unittest.TestCase):
         top = 3
         type = '1'
         vari = 'medal_type'
-        excpected_outpout = "Place 1 Bronze Medal with 385 medals\nPlace 2 Silver Medal with 330 medals\nPlace 3 Gold Medal with 329 medals"
+        excpected_outpout = "Place 1 bronze medal with 385 medals\nPlace 2 silver medal with 330 medals\nPlace 3 gold medal with 329 medals"
         out = list_podium(self.df_correct, type, vari, top)
         self.assertEqual(excpected_outpout,out)
 

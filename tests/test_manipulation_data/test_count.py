@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../.
 from scripts.manipulation_data.count import count_medal_type, count_rows
 from scripts.manipulation_data.load import load_data
 
-df_jeu = clean_data()
+df_jeu = load_data()
 
 class TestCountMedal(unittest.TestCase) :
     """
@@ -30,9 +30,9 @@ class TestCountMedal(unittest.TestCase) :
 
     def test_bon_data_frame(self):
         """Test si le data frame est le bon"""
-        expected_1 = self.df[self.df['medal_type'] == "Gold Medal"].shape[0]
-        expected_2 = self.df[self.df['medal_type'] == "Silver Medal"].shape[0]
-        expected_3 = self.df[self.df['medal_type'] == "Bronze Medal"].shape[0]
+        expected_1 = self.df[self.df['medal_type'] == "gold medal"].shape[0]
+        expected_2 = self.df[self.df['medal_type'] == "silver medal"].shape[0]
+        expected_3 = self.df[self.df['medal_type'] == "bronze medal"].shape[0]
         
         result_1, result_2, result_3 = count_medal_type(self.df)
         
