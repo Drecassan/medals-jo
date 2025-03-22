@@ -40,13 +40,13 @@ def calculate_avg_tot(df : pd.DataFrame, choice='ask') -> str:
     if choice == "1":
       agg = df.groupby('country').size().reset_index(name='medals')
       result = round(agg['medals'].mean())
-      return(f' On average, countries earned {result} medals')
+      return(f'On average, countries earned {result} medals')
     else :
       pivot = df.pivot_table(index='country', columns='medal_type', aggfunc='size', fill_value=0)
-      gold = round(pivot['gold'].mean())
-      silver = round(pivot['silver'].mean())
-      bronze = round(pivot['bronze'].mean())
-      return(f' On average, countries earned {gold} gold medals, {silver} silver medals and {bronze} bronze medals')
+      gold = round(pivot['gold medal'].mean())
+      silver = round(pivot['silver medal'].mean())
+      bronze = round(pivot['bronze medal'].mean())
+      return(f'On average, countries earned {gold} gold medals, {silver} silver medals and {bronze} bronze medals')
 
 def calculate_avg_cont(data : pd.DataFrame) -> str:
   """
@@ -62,35 +62,34 @@ def calculate_avg_cont(data : pd.DataFrame) -> str:
     str: A formatted string showing the average number of medals or the average 
         of each medal type
   """
-  choice = print_menu(["Total","By medal type"])
-  eu = cut_data(data, 'country', EUROPE)
-  result_eu = calculate_avg_tot(eu, choice)
+  if not isinstance(data, pd.DataFrame):
+        raise TypeError("L'entrée doit être un DataFrame")
+  elif data.empty:
+        return("This dataframe is empty")
+  else:
+    choice = '1'
+    eu = cut_data(data, 'country', EUROPE)
+    result_eu = calculate_avg_tot(eu, choice)
   
-  asi = cut_data(data, 'country', ASIA)
-  result_as = calculate_avg_tot(asi, choice)
+    asi = cut_data(data, 'country', ASIA)
+    result_as = calculate_avg_tot(asi, choice)
   
-  am = cut_data(data, 'country', AMERICA)
-  result_am = calculate_avg_tot(am, choice)
+    am = cut_data(data, 'country', AMERICA)
+    result_am = calculate_avg_tot(am, choice)
   
-  oc = cut_data(data, 'country', OCEANIA)
-  result_oc = calculate_avg_tot(oc, choice)
+    oc = cut_data(data, 'country', OCEANIA)
+    result_oc = calculate_avg_tot(oc, choice)
   
-  ref = cut_data(data, 'country', REFUGEE)
-  result_ref = calculate_avg_tot(ref, choice)
+    ref = cut_data(data, 'country', REFUGEE)
+    result_ref = calculate_avg_tot(ref, choice)
   
-  ind = cut_data(data, 'country', INDEPENDENT)
-  result_ind = calculate_avg_tot(ind, choice)
+    ind = cut_data(data, 'country', INDEPENDENT)
+    result_ind = calculate_avg_tot(ind, choice)
   
-  africa = cut_data(data, 'country', AFRICA)
-  result_af = calculate_avg_tot(africa, choice)
+    africa = cut_data(data, 'country', AFRICA)
+    result_af = calculate_avg_tot(africa, choice)
   
-  result = (f'In Europe \n {result_eu} \n'
-            f'In Asia \n {result_as} \n'
-            f'In America \n {result_am}\n'
-            f'In Oceania \n {result_oc} \n'
-            f'In Africa \n {result_af}\n'
-            f'For the Refugees\n {result_ref}\n'
-            f'For the independents\n {result_ind}')
+    return(f'In Europe {result_eu}\nIn Asia {result_as}\nIn America {result_am}\nIn Oceania {result_oc}\nIn Africa {result_af}\nFor the Refugees {result_ref}\nFor the independents {result_ind}')
 
 def show_graph_cont(data : pd.DataFrame) -> None:
   """
@@ -126,3 +125,4 @@ def show_graph_cont(data : pd.DataFrame) -> None:
     plt.pie(pivot['bronze medal'], labels=pivot['cont'])
     plt.title("Bronze medals earned by continent")
     plt.show()
+
