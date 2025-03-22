@@ -5,15 +5,15 @@ import unittest
 from unittest.mock import patch
 from io import StringIO
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
 from scripts.analyse_data.athlete import count_athlete, podium_athlete
-from scripts.manipulation_data.clean import clean_data
+from scripts.manipulation_data.load import load_data
 
 
 class TestCountAthlete(unittest.TestCase):
     def setUp(self):
-        df = clean_data()
+        df = load_data()
         self.df = df
         self.df_bad = pd.DataFrame() # it is empty
         self.not_df = "Hello world" #it is not a dataframe
@@ -41,7 +41,7 @@ class TestCountAthlete(unittest.TestCase):
     
 class TestPodiumAthlete(unittest.TestCase):
     def setUp(self):
-        df = clean_data()
+        df = load_data()
         self.df = df
         self.df_bad = pd.DataFrame() # it is empty
         self.not_df = "Hello world" #it is not a dataframe

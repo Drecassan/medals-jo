@@ -25,5 +25,5 @@ def load_data() -> pd.Dataframe :
   
   string_columns = df.select_dtypes(include='object').columns.tolist()
   for column in string_columns:
-    df[column] = df[column].apply(lambda x: unidecode(x.strip().lower()) if isinstance(x, str) else x))
+    df[column] = df[column].apply(lambda x: unidecode(x.strip().lower()) if isinstance(x, str) else x)
   return(df)

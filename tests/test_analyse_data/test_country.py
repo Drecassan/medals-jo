@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from io import StringIO
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
 from scripts.analyse_data.country import count_country, count_country_discipline, podium_country
 from scripts.manipulation_data.clean import clean_data
