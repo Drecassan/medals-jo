@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
 from scripts.manipulation_data.count import count_medal_type, count_rows
-from scripts.manipulation_data.clean import clean_data
+from scripts.manipulation_data.load import load_data
 
 df_jeu = clean_data()
 

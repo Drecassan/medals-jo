@@ -8,7 +8,7 @@ from unittest.mock import patch
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from scripts.manipulation_data.search import search, cut_data
-from scripts.manipulation_data.clean import clean_data
+from scripts.manipulation_data.load import load_data
 
 url = "https://www.data.gouv.fr/fr/datasets/r/3311eb74-5040-4e23-8291-17f38e55b985" 
 df_jeu_maj = pd.read_csv(url, delimiter=';')

@@ -1,5 +1,5 @@
 import pandas as pd
-import unidecode
+from unidecode import unidecode
 
 def search(df: pd.DataFrame, variable: str) -> tuple[pd.DataFrame, str]:
   """ 

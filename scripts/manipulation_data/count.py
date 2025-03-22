@@ -15,7 +15,7 @@ def count_medal_type(data: pd.DataFrame)-> tuple[int,int,int]:
     return(medal_gold, medal_silver, medal_bronze)
   
 def count_rows(data: pd.DataFrame)-> int:
-  """
+    """
     Counts the total number of medals earned from a given DataFrame.
     Parameters:
         data (pd.DataFrame): A DataFrame containing medal information, ideally a subset.
@@ -23,7 +23,7 @@ def count_rows(data: pd.DataFrame)-> int:
       - Handles errors
     Returns:
         int: The total number of medals.
-  """
+    """
     if not isinstance(data, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
     return data.shape[0]

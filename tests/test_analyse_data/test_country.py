@@ -8,7 +8,7 @@ from io import StringIO
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
 from scripts.analyse_data.country import count_country, count_country_discipline, podium_country
-from scripts.manipulation_data.clean import clean_data
+from scripts.manipulation_data.load import load_data
 
 class Testcount_country(unittest.TestCase):
     def setUp(self):

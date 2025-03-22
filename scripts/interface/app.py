@@ -11,10 +11,9 @@ from manipulation_data.search import search, cut_data
 from analyse_data.country import podium_country, count_country, count_country_discipline
 from analyse_data.athlete import podium_athlete, count_athlete
 from manipulation_data.load import load_data
+from analyse_data.stat_g import calculate_avg_tot, calculate_avg_cont, show_graph_cont
 
 
-
-df=load_data()
 
 def app() -> None:
   """ 
@@ -34,13 +33,14 @@ def app() -> None:
     - After each statistic, the user is asked whether they want to continue or 
       quit the application.
   """
+  df=load_data()
   gender = print_menu(["Statistics by Gender","No Disctinction"])
   if gender == "1" : #Statistics by Gender
     g = print_menu(["Men","Women"])
     if g == 1: #Men
-      df=cut_data(df, 'gender', 'M')
+      df=cut_data(df, 'gender', 'm')
     else :
-      df=cut_data(df, 'gender','W')
+      df=cut_data(df, 'gender','w')
       
   choice = print_menu(["Statistics by Country", "Statistics by Athlete", 
                          "General statistics"])

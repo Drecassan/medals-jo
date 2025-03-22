@@ -1,8 +1,13 @@
 import pandas as pd
+import sys
+import os
+from unidecode import unidecode
 
-from constants.py import URL
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-def load_data() -> pd.Dataframe :
+#from manipulation_data.constants import URL
+
+def load_data() -> pd.DataFrame :
   """ 
   Load CSV file from the 'data' directory, rename the columns to lowercase and
   clean string columns by removing accents, whitespace and coverting text 
@@ -19,8 +24,7 @@ def load_data() -> pd.Dataframe :
                       cleaned string columns. 
   """
 
-  #df = pd.read_csv(URL, delimiter=";")
-  df = pd.read_csv(data/Paris2024.csv, delimiter=';')
+  df = pd.read_csv('data/Paris2024.csv', delimiter=';')
   df.columns = [col.lower() for col in df.columns]
   
   string_columns = df.select_dtypes(include='object').columns.tolist()
