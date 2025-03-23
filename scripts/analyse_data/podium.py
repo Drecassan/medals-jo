@@ -17,7 +17,7 @@ def list_podium(df: pd.DataFrame, type: str, variable: str, top:int) ->str:
       - dissociates the count of all the medals and the count by medal type
       - Handles errors
     Returns :
-      result as a formatted string
+      result (str) : a formatted string
     """
     if not isinstance(df, pd.DataFrame):
         raise TypeError("L'entrée doit être un DataFrame")
