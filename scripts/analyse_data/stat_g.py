@@ -12,7 +12,7 @@ from manipulation_data.count import count_rows, count_medal_type
 from analyse_data.podium import list_podium
 from manipulation_data.constants import EUROPE, ASIA, OCEANIA, REFUGEE, AFRICA, AMERICA, INDEPENDENT
 
-def calculate_avg_tot(df : pd.DataFrame, choice='ask') -> str:
+def calculate_avg_tot(df : pd.DataFrame, choice : str ='ask') -> str:
   """
   Calculates the average number of medals earned by countries with the option to 
   differentiate between medal types (gold, silver, bronze).
