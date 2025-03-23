@@ -70,6 +70,8 @@ The repository is organized as follows :
 
 • `.gitignore`
 
+• `Requirements.txt` Fichire .txt où est inscrit toutes les différentes librairies externes utilisées pour ce projet.
+
 
 ## Usage
 ### Operation
