@@ -75,10 +75,10 @@ The repository is organized as follows :
 
 ## Configuration et utilisation
 Avant d’utiliser notre programme, assurez-vous d’avoir la configuration suivante :
-- **Exigences **
+- Exigences
 Python 3.x 🐍: Téléchargez et installez à partir de Python.org.
 
--** Installation**
+- Installation
 1. Clonez le dépôt Git sur votre machine locale :
 `https://gitlab-mi.univ-reims.fr/arvo0004/managlent-proj-digit.git`
 2. Naviguez jusqu’au répertoire cloné :
