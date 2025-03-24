@@ -75,7 +75,9 @@ The repository is organized as follows :
 
 ## Configuration et utilisation
 Avant d’utiliser notre programme, assurez-vous d’avoir la configuration suivante :
+
 - Exigences
+
 Python 3.x 🐍: Téléchargez et installez à partir de Python.org.
 
 - Installation
