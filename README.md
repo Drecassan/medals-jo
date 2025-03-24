@@ -73,6 +73,19 @@ The repository is organized as follows :
 • `Requirements.txt` Fichire .txt où est inscrit toutes les différentes librairies externes utilisées pour ce projet.
 
 
+## Configuration et utilisation
+Avant d’utiliser notre programme, assurez-vous d’avoir la configuration suivante :
+- Exigences 
+Python 3.x 🐍: Téléchargez et installez à partir de Python.org.
+- Installation
+1. Clonez le dépôt Git sur votre machine locale :
+`https://gitlab-mi.univ-reims.fr/arvo0004/managlent-proj-digit.git`
+2. Naviguez jusqu’au répertoire cloné :
+`cd managlent-proj-digit`
+3. Installer ou mettre à jour pip :
+`python -m pip install --upgrade pip`
+4. Installez les dépendances requises à l’aide de pip :
+`pip install -r requirements.txt` 
 ## Usage
 ### Operation
 Our algorithm is organised like a decision tree. At each step, the user must choose from several options to determine the perfect analysis they want. 
