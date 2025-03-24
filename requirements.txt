@@ -4,6 +4,10 @@ pandas==2.2.3
 matplotlib==3.10.1
 scikit-learn == 1.5.2
 scipy==1.14.1
-xgboost == 2.1.3
+StringIO
+StringIO
+Flask
+dash
+plotly
 pytest == 8.3.4
 pytest-mock == 3.14.0
