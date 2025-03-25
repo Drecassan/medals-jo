@@ -31,8 +31,8 @@ def print_menu(option : list[str]) -> str :
     if choice not in list:
       print("this is not an option")
   if k>=15 :
-    return("Too many errors")
+    exit("Too many errors")
   elif choice == "#":
-    return("All the best")
+    exit("All the best")
   else:
     return(choice)
