@@ -1,6 +1,6 @@
 # Analysis of a database about Medals in the 2024 Olympic games 
 
-## Projet Objective 
+## Project Objective 
 
 The goal of this project is to make database analyses accessible to anyone who wants to extract information about the 2024 Olympic Games. Our goal is to simplify the interpretation of results so that they are understandable by everyone, regardless of their level of data science.
 
@@ -72,14 +72,14 @@ The repository is organized as follows :
 • `requirements.txt`
 
 
-### Setup and Usage
+## Setup and Usage
 Before using our program, make sure you have the following setup:
 
-**Requirements**
+### Requirements
 
 Python 3.x 🐍: Download and install it from Python.org.
 
-**Installation**
+### Installation
 
 Clone the Git repository to your local machine:
 `https://gitlab-mi.univ-reims.fr/arvo0004/managlent-proj-digit.git`
