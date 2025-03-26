@@ -50,7 +50,7 @@ def app() -> None:
     
     #Number of medals
     if choice1 == "1": 
-      choice2 = print_menu(["All disciplines combined","by Discipline"])
+      choice2 = print_menu(["All disciplines combined","By Discipline"])
       #all the medals
       if choice2 == "1" :
         print(count_country(df)) 
