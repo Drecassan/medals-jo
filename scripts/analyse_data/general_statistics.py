@@ -82,7 +82,7 @@ def calculate_average_continent(data : pd.DataFrame) -> str:
     result_oc = calculate_average_total(oc, choice)
   
     ref = cut_data(data, 'country', REFUGEE)
-    result_ref = calculate_average_totalge_total(ref, choice)
+    result_ref = calculate_average_total(ref, choice)
   
     ind = cut_data(data, 'country', INDEPENDENT)
     result_ind = calculate_average_total(ind, choice)
