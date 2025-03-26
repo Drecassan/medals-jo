@@ -29,12 +29,12 @@ def count_country(df: pd.DataFrame) -> str:
   """
   
   if not isinstance(df, pd.DataFrame):
-        raise TypeError("L'entrée doit être un DataFrame")
+        raise TypeError("Input must be a DataFrame")
   elif df.empty:
     return("This dataframe is empty")
   else:
     (country_data, user_country)=search(df, 'country')
-    choice = print_menu(["Total","By medal type"])
+    choice = print_menu(["All medal types combined","By medal type"])
   
     if choice == "1" : #total
       total = count_rows(country_data)
@@ -62,7 +62,7 @@ def count_country_discipline(df: pd.DataFrame) -> str:
   """
   
   if not isinstance(df, pd.DataFrame):
-        raise TypeError("L'entrée doit être un DataFrame")
+        raise TypeError("Input must be a DataFrame")
   elif df.empty:
     return("This dataframe is empty")
   else:
@@ -73,7 +73,7 @@ def count_country_discipline(df: pd.DataFrame) -> str:
     if country_discipline_data.empty :
       return(f"The country did not win any medals in this discipline")
   
-    choice = print_menu(["Total","By medal type"])
+    choice = print_menu(["All medal types combined","By medal type"])
     if choice == "1": #total
      total= count_rows(country_discipline_data)
      result = f'{user_country} won {total} medal(s) in {user_discipline}'
@@ -97,11 +97,11 @@ def podium_country(df: pd.DataFrame) -> str :
     result (str) : a formatted string
   """
   if not isinstance(df, pd.DataFrame):
-    raise TypeError("L'entrée doit être un DataFrame")
+    raise TypeError("Input must be a DataFrame")
   elif df.empty:
     return("This dataframe is empty")
   else:
-    choice = print_menu(["Total","By medal type"])
+    choice = print_menu(["All medal types combined","By medal type"])
     list_podium(df, choice, 'country', 3)
     result = list_podium(df, choice, 'name', top=3)
     return result
