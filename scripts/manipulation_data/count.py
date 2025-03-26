@@ -9,9 +9,9 @@ def count_medal_type(data: pd.DataFrame)-> tuple[int,int,int]:
         tuple[int, int, int]: The number of gold, silver, and bronze medals.
     """
     
-    medal_gold = data[data['medal_type']=="gold medal"].shape[0]
-    medal_silver = data[data['medal_type']=="silver medal"].shape[0]
-    medal_bronze = data[data['medal_type']=="bronze medal"].shape[0]
+    medal_gold = data.loc[data['medal_type']=="gold medal"].shape[0]
+    medal_silver = data.loc[data['medal_type']=="silver medal"].shape[0]
+    medal_bronze = data.loc[data['medal_type']=="bronze medal"].shape[0]
     return(medal_gold, medal_silver, medal_bronze)
   
 def count_rows(data: pd.DataFrame)-> int:

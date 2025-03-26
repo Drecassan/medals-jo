@@ -80,7 +80,7 @@ def count_country_discipline(df: pd.DataFrame) -> str:
     
     else : #by medal type
       medals=count_medal_type(country_discipline_data)
-      result = (f'{user_country} earned {medals[0]} gold medal(s) in {user_discipline}\n{user_country} earned {medals[0]} silver medal(s) in {user_discipline}\n{user_country} earned {medals[0]} bronze medal(s) in {user_discipline}')
+      result = (f'{user_country} earned {medals[0]} gold medal(s) in {user_discipline}\n{user_country} earned {medals[1]} silver medal(s) in {user_discipline}\n{user_country} earned {medals[2]} bronze medal(s) in {user_discipline}')
       return result
 
 
