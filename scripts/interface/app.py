@@ -50,7 +50,7 @@ def app() -> None:
     
     #Number of medals
     if choice1 == "1": 
-      choice2 = print_menu(["No specification","by Discipline"])
+      choice2 = print_menu(["All disciplines combined","by Discipline"])
       #all the medals
       if choice2 == "1" :
         print(count_country(df)) 
@@ -68,7 +68,7 @@ def app() -> None:
 
     #Average number of medals
     if choice1 == "1":
-      choice2 = print_menu(["No specification","By continent"])
+      choice2 = print_menu(["All continents combined","By continent"])
       #all the medals
       if choice2 == "1":
         print(calculate_avg_tot(df))
@@ -78,7 +78,7 @@ def app() -> None:
     
     #Podium of continents
     else :
-      print(show_graph_cont(df))
+      show_graph_cont(df)
 
   #Statistics by athlete      
   else : 
