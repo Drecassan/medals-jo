@@ -78,22 +78,26 @@ Before using our program, make sure you have the following setup:
 
 ### Requirements
 
-Python 3.x 🐍: Download and install it from Python.org.
+Python 3.x : Download and install it from Python.org.
 
 ### Installation
 
 Clone the Git repository to your local machine:
 `https://gitlab-mi.univ-reims.fr/arvo0004/managlent-proj-digit.git`
 
-Navigate to the cloned directory:
-`cd managlent-proj-digit`
+Navigate to the cloned directory in your terminal:
+```cd managlent-proj-digit```
 
 Install or upgrade pip:
-`python -m pip install --upgrade pip`
+```python -m pip install --upgrade pip```
 
 Install the required dependencies using pip:
-`pip install -r requirements.txt`
-## Usage
+```pip install -r requirements.xt```
+
+### Usage
+Run this line of code  to launch the application :  
+```python ./scripts/main.p```
+
 ### Operation
 Our algorithm is organised like a decision tree. At each step, the user must choose from several options to determine the perfect analysis they want. 
 They can quit the programm at any time and do as much analysis as they want.
