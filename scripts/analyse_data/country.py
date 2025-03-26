@@ -67,9 +67,8 @@ def count_country_discipline(df: pd.DataFrame) -> str:
     return("This dataframe is empty")
   else:
     (country_data, user_country) = search(df, 'country')
-    (discipline_data, user_discipline) = search(df, 'discipline')
-    country_discipline_data = pd.merge(country_data,discipline_data, on='discipline')
-  
+    (country_discipline_data, user_discipline) = search(country_data, 'discipline')
+    
     if country_discipline_data.empty :
       return(f"The country did not win any medals in this discipline")
   
