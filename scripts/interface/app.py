@@ -42,7 +42,7 @@ def app() -> None:
 
   #Beginning of the tree structure    
   choice = print_menu(["Statistics by Country", "Statistics by Athlete", 
-                         "General statistics"])
+                         "General Statistics"])
    
   #Statistics by Country  
   if choice == "1" : 
@@ -50,7 +50,7 @@ def app() -> None:
     
     #Number of medals
     if choice1 == "1": 
-      choice2 = print_menu(["Just by Country","by Discipline"])
+      choice2 = print_menu(["No specification","by Discipline"])
       #all the medals
       if choice2 == "1" :
         print(count_country(df)) 
@@ -68,7 +68,7 @@ def app() -> None:
 
     #Average number of medals
     if choice1 == "1":
-      choice2 = print_menu(["Total","By continent"])
+      choice2 = print_menu(["No specification","By continent"])
       #all the medals
       if choice2 == "1":
         print(calculate_avg_tot(df))
