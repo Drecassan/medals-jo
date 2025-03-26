@@ -53,18 +53,17 @@ The repository is organized as follows :
   - *test_analyse_data*, analysis functions  
     • `test_athlete.py`   
     • `test_country.py`  
-    • `test_podium.py`   
+    • `test_podium.py` 
+    • `test_g_stat.py`  
 
-  - *test_interface*, interface functions :      
-    • `test_app.py`  
-    • `test_menu.py`  
-    • `test_welcome`   
+
+  - *test_interface*, interface functions :       
+    • `test_menu.py`     
 
   - *test_manipulation_data*, manipulation functions :  
     • `test_search.py`    
     • `test_load.py`  
-    • `test_count.py`  
- - `tests.py`  
+    • `test_count.py`    
 
 • `Rapport.odt`, report of the project  
 
