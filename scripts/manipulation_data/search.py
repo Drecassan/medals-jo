@@ -18,10 +18,13 @@ def search(df: pd.DataFrame, variable: str) -> tuple[pd.DataFrame, str]:
   k=0
   user_choice = None #condition to enter the loop
   while (df[df[variable] == user_choice].empty) and (k<15) :
+    
     #Ask the User to choose a value  
     print(df[variable].unique())
-    user_choice = input(f"Choose a {variable} :" )
+    user_choice = input(f"\n Choose a {variable} : " )
+    
     user_choice=unidecode(user_choice.strip().lower()) #no case sensitive
+    
     # filter the variables by the input of the user
     choice_data = cut_data(df,variable, user_choice)
     if df[df[variable] == user_choice].empty :

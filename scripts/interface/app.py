@@ -91,7 +91,7 @@ def app() -> None:
         print(podium_athlete(df))
     
   #end of the program
-  b = input("Quit(1) or continue(2) ? :")
+  b = input("\n Quit(1) or continue(2) ? : ")
   k=0
   while b !="1" and b!="2" and k<15:
       b = input("Quit(1) or continue(2) ? :")
