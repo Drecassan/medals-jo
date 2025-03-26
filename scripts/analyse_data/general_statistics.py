@@ -103,7 +103,7 @@ def show_graph_continent(data : pd.DataFrame) -> None:
     - Can show the total of the medals or 
       differentiates between gold, silver and bronze medals
   """
-  
+
   data['cont']=data['country'].apply(lambda x: 'europe' if x in (EUROPE) else 
                                      ('america' if x in (AMERICA) else
                                      ('asia' if x in (ASIA) else
@@ -120,11 +120,14 @@ def show_graph_continent(data : pd.DataFrame) -> None:
     plt.show()
   #By medal type
   else :
-    pivot = data.pivot_table(index='cont', columns='medal_type', aggfunc='size', fill_value=0)
+    pivot = data.pivot_table(index='cont', columns='medal_type', aggfunc='size', fill_value=0).reset_index()
+    plt.subplot(131)
     plt.pie(pivot['gold medal'], labels=pivot['cont'])
     plt.title("Gold medals earned by continent")
+    plt.subplot(132)
     plt.pie(pivot['silver medal'], labels=pivot['cont'])
     plt.title("Silver medals earned by continent")
+    plt.subplot(133)
     plt.pie(pivot['bronze medal'], labels=pivot['cont'])
     plt.title("Bronze medals earned by continent")
     plt.show()
