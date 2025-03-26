@@ -8,7 +8,7 @@ from manipulation_data.search import search, cut_data
 from manipulation_data.load import load_data
 from analyse_data.country import podium_country, count_country, count_country_discipline
 from analyse_data.athlete import podium_athlete, count_athlete
-from analyse_data.stat_g import calculate_avg_tot, calculate_avg_cont, show_graph_cont
+from analyse_data.general_statistics import calculate_average_total, calculate_average_continent, show_graph_continent
 
 
 def app() -> None:
@@ -71,14 +71,14 @@ def app() -> None:
       choice2 = print_menu(["All continents combined","By continent"])
       #all the medals
       if choice2 == "1":
-        print(calculate_avg_tot(df))
+        print(calculate_average_total(df))
       #separated by continent
       else :
-        print(calculate_avg_cont(df))
+        print(calculate_average_continent(df))
     
     #Podium of continents
     else :
-      show_graph_cont(df)
+      show_graph_continent(df)
 
   #Statistics by athlete      
   else : 
