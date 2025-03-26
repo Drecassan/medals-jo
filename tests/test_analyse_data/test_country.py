@@ -45,7 +45,6 @@ class Testcount_country(unittest.TestCase):
 
 
 class TestPodiumCountry(unittest.TestCase) :
-    #fonction a continuer ulterieurement genre demain
     def setUp(self):
         self.df_correct = load_data()
         self.df_badType = ["Ceci n'est pas un dataFrame mais un list[str]"]
@@ -89,10 +88,10 @@ class TestCountryDiscipline(unittest.TestCase):
         with self.assertRaises(TypeError):
             count_country_discipline(self.df_badType)
     
-    @patch('builtins.input', side_effect=['france','Judo','1'])
+    @patch('builtins.input', side_effect=['france','judo','1'])
     @patch('sys.stdout', new_callable=StringIO)
     def test_podium_output_r2(self, mock_input, mock_stdout):
-        expected_output = "france won 600 medal(s) in Judo"
+        expected_output = "france won 600 medal(s) in judo"
         result = count_country_discipline(self.df_correct)
         self.assertEqual(result.strip(), expected_output.strip())
         #okay that is working but it is 10 not 600 of course
