@@ -1,10 +1,3 @@
-############################################
-## File:menu.py
-## Database : Paris Olympic Games 2024
-## Description: fonctions menu of the algorithm 
-## Date DDMMYYYY : 13/02/2025
-## Version : 1
-############################################ 
 
 def print_menu(option : list[str]) -> str :
   """
@@ -29,7 +22,7 @@ def print_menu(option : list[str]) -> str :
     print()
     k= k+1
     if choice not in list:
-      print("this is not an option")
+      print("This is not an option")
   if k>=15 :
     exit("Too many errors")
   elif choice == "#":
