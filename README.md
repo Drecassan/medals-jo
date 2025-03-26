@@ -46,25 +46,25 @@ The repository is organized as follows :
     • `welcome.py` : welcome message
 
   - *manipulation_data*, manipulation functions :  
-    • `constants.py` : file with all the constants used 
-    • `count.py`: counts the rows of a subset
-    • `load.py`: loads and cleans the database 
-    • `search.py` : searches into the database  
+    • `constants.py` : file with all the constants used   
+    • `count.py`: counts the rows of a subset  
+    • `load.py`: loads and cleans the database   
+    • `search.py` : searches into the database    
     
   - `main.py`, main script   
 
 • __tests__ :  repertory of the function tests :  
-  - *test_analyse_data*, analysis functions  
+  - *test_analyse_data* :  
     • `test_athlete.py`   
     • `test_country.py`  
     • `test_g_stat.py`  
     • `test_podium.py` 
 
-  - *test_interface*, interface functions :       
+  - *test_interface* :       
     • `test_menu.py`     
 
-  - *test_manipulation_data*, manipulation functions :  
-    • `test_count.py`
+  - *test_manipulation_data* :  
+    • `test_count.py`  
     • `test_search.py`         
 
 
