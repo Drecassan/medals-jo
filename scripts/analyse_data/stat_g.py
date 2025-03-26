@@ -29,18 +29,19 @@ def calculate_avg_tot(df : pd.DataFrame, choice : str ='ask') -> str:
         of each medal type
   """
   if not isinstance(df, pd.DataFrame):
-        raise TypeError("L'entrée doit être un DataFrame")
+        raise TypeError("Input must be a DataFrame")
   elif df.empty:
         return("This dataframe is empty")
   else:
 
     if choice == 'ask':
-     choice = print_menu(["Total","By medal type"])
-    
+     choice = print_menu(["All medal types combined","By medal type"])    
+    #All medal types combined
     if choice == "1":
       agg = df.groupby('country').size().reset_index(name='medals')
       result = round(agg['medals'].mean())
       return(f'On average, countries earned {result} medals')
+    #By medal type
     else :
       pivot = df.pivot_table(index='country', columns='medal_type', aggfunc='size', fill_value=0)
       gold = round(pivot['gold medal'].mean())
@@ -89,7 +90,7 @@ def calculate_avg_cont(data : pd.DataFrame) -> str:
     africa = cut_data(data, 'country', AFRICA)
     result_af = calculate_avg_tot(africa, choice)
   
-    return(f'In Europe {result_eu}\nIn Asia {result_as}\nIn America {result_am}\nIn Oceania {result_oc}\nIn Africa {result_af}\nFor the Refugees {result_ref}\nFor the independents {result_ind}')
+    return(f'In Europe : \n {result_eu}\nIn Asia: \n{result_as}\nIn America: \n {result_am}\nIn Oceania: \n {result_oc}\nIn Africa: \n {result_af}\nFor the Refugees: \n {result_ref}\nFor the independents: \n {result_ind}')
 
 def show_graph_cont(data : pd.DataFrame) -> None:
   """
@@ -110,12 +111,14 @@ def show_graph_cont(data : pd.DataFrame) -> None:
                                      ('oceania' if x in (OCEANIA) else
                                      ('refugee' if x in (REFUGEE) else 'independent'))))))
   
-  choice = print_menu(["Total","By medal type"])
+  choice = print_menu(["All medal types combined","By medal type"])
+  #All medal types combined
   if choice =="1":
     agg = data.groupby('cont').size().reset_index(name='medals')
     plt.pie(agg['medals'], labels=agg['cont'])
     plt.title("Medals earned by continent")
     plt.show()
+  #By medal type
   else :
     pivot = data.pivot_table(index='cont', columns='medal_type', aggfunc='size', fill_value=0)
     plt.pie(pivot['gold medal'], labels=pivot['cont'])
