@@ -30,22 +30,26 @@ All the categories and values are in english in this data base.
 
 
 ## Repository Structure 
-The repository is organized as follows :    
+The repository is organized as follows : 
+• __data__ : contains the dataset   
+
 • __scripts__ : repertory of the functions :     
   - *analyse_data*, analysis functions  
     • `athlete.py` : functions of the node Athlete  
     • `country.py` : functions of the node Country  
-    • `podium.py` : function podium  
+    • `podium.py` : makes several podiums  
+    • `stat_g.py` : functions of the node General Statistics
 
   - *interface*, interface functions :      
     • `app.py` : main function  
-    • `menu.py`: create menus  
-    • `welcome` : welcome message  
+    • `menu.py`: creates menus  
+    • `welcome.py` : welcome message
 
   - *manipulation_data*, manipulation functions :  
-    • `search.py` : search into the database   
-    • `clean.py`: clean the database  
-    • `count.py`: count the rows of a subset  
+    • `constants.py` : file with all the constants used 
+    • `count.py`: counts the rows of a subset
+    • `load.py`: loads and cleans the database 
+    • `search.py` : searches into the database  
     
   - `main.py`, main script   
 
@@ -53,19 +57,16 @@ The repository is organized as follows :
   - *test_analyse_data*, analysis functions  
     • `test_athlete.py`   
     • `test_country.py`  
-    • `test_podium.py` 
     • `test_g_stat.py`  
-
+    • `test_podium.py` 
 
   - *test_interface*, interface functions :       
     • `test_menu.py`     
 
   - *test_manipulation_data*, manipulation functions :  
-    • `test_search.py`    
-    • `test_load.py`  
-    • `test_count.py`    
+    • `test_count.py`
+    • `test_search.py`         
 
-• `Rapport.odt`, report of the project  
 
 • `.gitignore`
 
