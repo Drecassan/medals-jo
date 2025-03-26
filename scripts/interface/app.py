@@ -35,7 +35,7 @@ def app() -> None:
   gender = print_menu(["Statistics by Gender","No Disctinction"])
   if gender == "1" : 
     g = print_menu(["Men","Women"])
-    if g == 1: #Men
+    if g == "1": #Men
       df=cut_data(df, 'gender', 'm')
     else :
       df=cut_data(df, 'gender','w')
@@ -63,7 +63,7 @@ def app() -> None:
       print(podium_country(df))
 
   #General statistics
-  if choice == "3" : 
+  elif choice == "3" : 
     choice1 = print_menu(["Average number of medals won","Medals by continent"])
 
     #Average number of medals
@@ -98,4 +98,4 @@ def app() -> None:
       k=k+1
   if b=="2":
     app()
-  print("All the best")
+  exit("All the best")
