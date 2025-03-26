@@ -11,7 +11,7 @@ from io import StringIO
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
 from scripts.manipulation_data.load import load_data
-from scripts.analyse_data.stat_g import calculate_avg_tot, calculate_avg_cont
+from scripts.analyse_data.general_statistics import calculate_avg_tot, calculate_avg_cont
 
 class TestCalculateTot(unittest.TestCase):
     """
