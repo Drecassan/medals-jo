@@ -3,19 +3,13 @@ import pandas as pd
 import sys
 import os
 
-
-
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from interface.menu import print_menu
-
 from manipulation_data.search import search
 from manipulation_data.load import load_data
 from manipulation_data.count import count_rows, count_medal_type
 from analyse_data.podium import list_podium
 
-
-
-import pandas as pd
 
 def count_athlete(data: pd.DataFrame) -> str:
   """
@@ -33,12 +27,12 @@ def count_athlete(data: pd.DataFrame) -> str:
   """
 
   if not isinstance(data, pd.DataFrame):
-        raise TypeError("L'entrée doit être un DataFrame")
+        raise TypeError("Input must be a DataFrame")
   elif data.empty:
     return("This dataframe is empty")
   else:
     athlete_data, user_athlete=search(data, 'name')
-    choice = print_menu(["Total","By medal type"])
+    choice = print_menu(["All medals types combined","By medal type"])
   
     if choice == "1" : #total
       total = count_rows(athlete_data)
@@ -60,7 +54,7 @@ def podium_athlete(data: pd.DataFrame)-> str :
     result (str) : a formatted string
   """
   if not isinstance(data, pd.DataFrame):
-    raise TypeError("L'entrée doit être un DataFrame")
+    raise TypeError("Input must be a DataFrame")
   elif data.empty:
     return("This dataframe is empty")
   else:
@@ -70,12 +64,12 @@ def podium_athlete(data: pd.DataFrame)-> str :
         try:
             top = int(input("How many athletes do you want to see (integer) ? :"))
         except ValueError:
-            top = 0  # Gère le cas où l'utilisateur entre autre chose qu'un entier
+            top = 0 
         k += 1
     if k==15:
       return("Too many errors")
     else:
-      choice = print_menu(["Total","By medal type"])
+      choice = print_menu(["All medal types combined","By medal type"])
       result = list_podium(data, choice, 'name', top)
       return result
   
