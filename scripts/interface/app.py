@@ -1,18 +1,14 @@
 import sys
 import os
 
-
-
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from interface.menu import print_menu
-
 from manipulation_data.search import search, cut_data
+from manipulation_data.load import load_data
 from analyse_data.country import podium_country, count_country, count_country_discipline
 from analyse_data.athlete import podium_athlete, count_athlete
-from manipulation_data.load import load_data
 from analyse_data.stat_g import calculate_avg_tot, calculate_avg_cont, show_graph_cont
-
 
 
 def app() -> None:
@@ -34,47 +30,64 @@ def app() -> None:
       quit the application.
   """
   df=load_data()
+
+  #Statistics by Gender
   gender = print_menu(["Statistics by Gender","No Disctinction"])
-  if gender == "1" : #Statistics by Gender
+  if gender == "1" : 
     g = print_menu(["Men","Women"])
     if g == 1: #Men
       df=cut_data(df, 'gender', 'm')
     else :
       df=cut_data(df, 'gender','w')
-      
+
+  #Beginning of the tree structure    
   choice = print_menu(["Statistics by Country", "Statistics by Athlete", 
                          "General statistics"])
-  
-  
-    
-  if choice == "1" : #Statistics by Country
+   
+  #Statistics by Country  
+  if choice == "1" : 
     choice1 = print_menu(["Number of medals","Medals count podium"])
     
-    if choice1 == "1": #Number of medals
+    #Number of medals
+    if choice1 == "1": 
       choice2 = print_menu(["Just by Country","by Discipline"])
+      #all the medals
       if choice2 == "1" :
-        print(count_country(df))
-      else : #by Discipline
+        print(count_country(df)) 
+      #separated by Discipline
+      else : 
         print(count_country_discipline(df))
-    else : #Podium
-      print(podium_country(df))
     
-  if choice == "3" : #General statistics
+    #Podium of countries
+    else : 
+      print(podium_country(df))
+
+  #General statistics
+  if choice == "3" : 
     choice1 = print_menu(["Average number of medals won","Medals by continent"])
+
+    #Average number of medals
     if choice1 == "1":
-      choice2 = print_menu(["Total","By contninent"])
+      choice2 = print_menu(["Total","By continent"])
+      #all the medals
       if choice2 == "1":
         print(calculate_avg_tot(df))
+      #separated by continent
       else :
         print(calculate_avg_cont(df))
+    
+    #Podium of continents
     else :
       print(show_graph_cont(df))
-        
-  else : #Statistics by athlete
+
+  #Statistics by athlete      
+  else : 
       choice1 = print_menu(["Number of medals","Medals count podium"])
-      if choice1 == "1" : #Number of medals
+      #Number of medals
+      if choice1 == "1" : 
         print(count_athlete(df))
-      else : #Podium
+      #Podium of athletes
+      else : 
         print(podium_athlete(df))
     
   #end of the program
