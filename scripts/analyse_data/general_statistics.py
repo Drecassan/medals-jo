@@ -12,7 +12,7 @@ from manipulation_data.count import count_rows, count_medal_type
 from analyse_data.podium import list_podium
 from manipulation_data.constants import EUROPE, ASIA, OCEANIA, REFUGEE, AFRICA, AMERICA, INDEPENDENT
 
-def calculate_avg_tot(df : pd.DataFrame, choice : str ='ask') -> str:
+def calculate_average_total(df : pd.DataFrame, choice : str ='ask') -> str:
   """
   Calculates the average number of medals earned by countries with the option to 
   differentiate between medal types (gold, silver, bronze).
@@ -49,7 +49,7 @@ def calculate_avg_tot(df : pd.DataFrame, choice : str ='ask') -> str:
       bronze = round(pivot['bronze medal'].mean())
       return(f'On average, countries earned {gold} gold medals, {silver} silver medals and {bronze} bronze medals')
 
-def calculate_avg_cont(data : pd.DataFrame) -> str:
+def calculate_average_continent(data : pd.DataFrame) -> str:
   """
   Calculates the average number of medals earned by continent with the option to 
   differentiate between medal types (gold, silver, bronze).
@@ -70,29 +70,29 @@ def calculate_avg_cont(data : pd.DataFrame) -> str:
   else:
     choice = '1'
     eu = cut_data(data, 'country', EUROPE)
-    result_eu = calculate_avg_tot(eu, choice)
+    result_eu = calculate_average_total(eu, choice)
   
     asi = cut_data(data, 'country', ASIA)
-    result_as = calculate_avg_tot(asi, choice)
+    result_as = calculate_average_total(asi, choice)
   
     am = cut_data(data, 'country', AMERICA)
-    result_am = calculate_avg_tot(am, choice)
+    result_am = calculate_average_total(am, choice)
   
     oc = cut_data(data, 'country', OCEANIA)
-    result_oc = calculate_avg_tot(oc, choice)
+    result_oc = calculate_average_total(oc, choice)
   
     ref = cut_data(data, 'country', REFUGEE)
-    result_ref = calculate_avg_tot(ref, choice)
+    result_ref = calculate_average_totalge_total(ref, choice)
   
     ind = cut_data(data, 'country', INDEPENDENT)
-    result_ind = calculate_avg_tot(ind, choice)
+    result_ind = calculate_average_total(ind, choice)
   
     africa = cut_data(data, 'country', AFRICA)
-    result_af = calculate_avg_tot(africa, choice)
+    result_af = calculate_average_total(africa, choice)
   
     return(f'In Europe : \n {result_eu}\nIn Asia: \n{result_as}\nIn America: \n {result_am}\nIn Oceania: \n {result_oc}\nIn Africa: \n {result_af}\nFor the Refugees: \n {result_ref}\nFor the independents: \n {result_ind}')
 
-def show_graph_cont(data : pd.DataFrame) -> None:
+def show_graph_continent(data : pd.DataFrame) -> None:
   """
   Shows the number of medals earned by continent with the option to 
   differentiate between medal types (gold, silver, bronze) as a chart.
