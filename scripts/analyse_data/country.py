@@ -103,5 +103,5 @@ def podium_country(df: pd.DataFrame) -> str :
   else:
     choice = print_menu(["All medal types combined","By medal type"])
     list_podium(df, choice, 'country', 3)
-    result = list_podium(df, choice, 'name', top=3)
+    result = list_podium(df, choice, 'country', top=3)
     return result
