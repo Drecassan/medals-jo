@@ -37,8 +37,8 @@ The repository is organized as follows :
   - *analyse_data*, analysis functions  
     • `athlete.py` : functions of the node Athlete  
     • `country.py` : functions of the node Country  
+    • `general_statistics.py` : functions of the node General Statistics
     • `podium.py` : makes several podiums  
-    • `stat_g.py` : functions of the node General Statistics
 
   - *interface*, interface functions :      
     • `app.py` : main function  
@@ -57,7 +57,7 @@ The repository is organized as follows :
   - *test_analyse_data* :  
     • `test_athlete.py`   
     • `test_country.py`  
-    • `test_g_stat.py`  
+    • `test_general_statistics.py`  
     • `test_podium.py` 
 
   - *test_interface* :       
