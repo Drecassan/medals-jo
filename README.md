@@ -82,21 +82,21 @@ Python 3.x : Download and install it from Python.org.
 
 ### Installation
 
-Clone the Git repository to your local machine:
+Clone the Git repository to your local machine:  
 `https://gitlab-mi.univ-reims.fr/arvo0004/managlent-proj-digit.git`
 
-Navigate to the cloned directory in your terminal:
+Navigate to the cloned directory in your terminal:  
 ```cd managlent-proj-digit```
 
-Install or upgrade pip:
+Install or upgrade pip:  
 ```python -m pip install --upgrade pip```
 
-Install the required dependencies using pip:
-```pip install -r requirements.xt```
+Install the required dependencies using pip:  
+```pip install -r requirements.txt```
 
 ### Usage
 Run this line of code  to launch the application :  
-```python ./scripts/main.p```
+```python ./scripts/main.py```
 
 ### Operation
 Our algorithm is organised like a decision tree. At each step, the user must choose from several options to determine the perfect analysis they want. 
