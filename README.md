@@ -1,4 +1,4 @@
-# Analysis of a database about Medals in the 2024 Olympic games 
+# Analysis of a database about Medals in the 2024 Olympic games Stat'Olympic
 
 ## Project Objective 
 
