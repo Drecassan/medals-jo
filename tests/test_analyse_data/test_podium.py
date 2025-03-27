@@ -29,6 +29,8 @@ class TestListPodium(unittest.TestCase):
     
     @patch('sys.stdout', new_callable=StringIO)
     def test_good_type(self, mock_stdout):
+        """We want here the podium of the variable medal_type so the function gives us the podium of medal with the number of medal for each lines
+        """
         top = 3
         type = '1'
         vari = 'medal_type'
