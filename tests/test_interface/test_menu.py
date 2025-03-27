@@ -27,18 +27,24 @@ class Test_print_menu(unittest.TestCase):
     
     @patch('builtins.input', side_effect=['1'])
     def test_good_type_good_input(self,mock_input):
+        """good menu with a good option, here option 1 for the options : ['Option A','Option B']
+        """
         expected = '1'
         result = print_menu(self.option_correct)
         self.assertEqual(expected,result)
     
     @patch('builtins.input', side_effect=['3']*15)
     def test_good_type_bad_inputs(self,mock_input):
+        """ test if we put 15 bad inputs
+        """
         expected = "Too many errors"
         result = print_menu(self.option_correct)
         self.assertEqual(expected,result)
     
     @patch('builtins.input', side_effect=['#'])
     def test_good_type_charp(self,mock_input):
+        """test if the function ends if we put a # insted of a number for an option
+        """
         expected = "All the best"
         result = print_menu(self.option_correct)
         self.assertEqual(expected,result)
