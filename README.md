@@ -102,9 +102,6 @@ Run this line of code  to launch the application :
 Our algorithm is organised like a decision tree. At each step, the user must choose from several options to determine the perfect analysis they want. 
 They can quit the programm at any time and do as much analysis as they want.
 
-### Demonstration
-You can run the demo to have an example of our algorithm. 
-
 ## Authors
 This project is a part of the "Management de projet digital" course of the SEP master at URCA, class of 2024-2025 and was carried out by :
 
