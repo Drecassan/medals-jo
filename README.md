@@ -109,3 +109,10 @@ This project is a part of the "Management de projet digital" course of the SEP m
 - ARVOIS Matthis
 - GRILO Cassandre
 - OUSALEM Nathan
+
+## Project Closing Note
+This project, carried out during the first year of our master’s program, was our first experience with the agile method and taught us how to structure a Git repository. 
+
+As with any learning process, there were mistakes — such as the absence of branches and some unnecessary or irrelevant commits — which deserve some indulgence.  
+
+Despite these imperfections, the work remains functional, clean, and of good quality, and it clearly sets the stage for future projects to be handled with greater mastery.
